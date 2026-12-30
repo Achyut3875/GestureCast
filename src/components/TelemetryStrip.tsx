@@ -1,5 +1,6 @@
 import {
   Activity,
+  AlertOctagon,
   AlertTriangle,
   Brain,
   Globe,
@@ -23,6 +24,7 @@ interface TelemetryStripProps {
   backendHealth: BackendHealth;
   recognitionMode: RecognitionMode;
   onRecognitionModeChange: (mode: RecognitionMode) => void;
+  onOpenEmergency: () => void;
 }
 
 export function TelemetryStrip({
@@ -34,6 +36,7 @@ export function TelemetryStrip({
   backendHealth,
   recognitionMode,
   onRecognitionModeChange,
+  onOpenEmergency,
 }: TelemetryStripProps) {
   const { fps, handConfidence, faceCue, lighting } = telemetry;
 
@@ -187,6 +190,16 @@ export function TelemetryStrip({
             ))}
           </select>
         </label>
+
+        <button
+          type="button"
+          onClick={onOpenEmergency}
+          title="Open Emergency Quick Alerts & Contacts"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/60 bg-gradient-to-r from-rose-600 to-red-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-md shadow-rose-600/30 transition hover:brightness-110 active:scale-[0.98] cursor-pointer"
+        >
+          <AlertOctagon className="h-3.5 w-3.5" />
+          <span>SOS</span>
+        </button>
       </div>
     </div>
   );

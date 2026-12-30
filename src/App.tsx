@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertOctagon,
   ArrowRightLeft,
   Camera,
   CameraOff,
@@ -7,6 +8,7 @@ import {
   Hand,
   Sparkles,
   Subtitles,
+  User,
 } from 'lucide-react';
 import {
   type ActiveDetection,
@@ -26,7 +28,14 @@ import {
 import { TeachPanel } from './components/TeachPanel';
 import { PracticePanel } from './components/PracticePanel';
 import { ReverseModePanel } from './components/ReverseModePanel';
+import { EmergencyPanel } from './components/EmergencyPanel';
+import { ProfilePanel } from './components/ProfilePanel';
 import { useSpeech } from './hooks/useSpeech';
+import {
+  type UserProfile,
+  loadUserProfile,
+  saveUserProfile,
+} from './utils/profileStore';
 import {
   type ClassificationResult,
   type Point3D,
@@ -110,11 +119,31 @@ const TABS: Array<{
     activeClass:
       'bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 text-slate-950 shadow-md shadow-violet-500/25',
   },
+  {
+    id: 'emergency',
+    label: 'Emergency',
+    hint: '1-tap high-contrast alert flashcards & emergency contacts',
+    icon: AlertOctagon,
+    activeClass:
+      'bg-gradient-to-r from-rose-500 via-red-500 to-orange-500 text-white shadow-md shadow-rose-500/35',
+  },
+  {
+    id: 'profile',
+    label: 'Profile',
+    hint: 'Local preferences, communication note & emergency contacts',
+    icon: User,
+    activeClass:
+      'bg-gradient-to-r from-sky-400 via-teal-400 to-emerald-400 text-slate-950 shadow-md shadow-sky-500/25',
+  },
 ];
 
 export default function App() {
   const latestLandmarksRef = useRef<Point3D[] | null>(null);
   const latestHolisticFrameRef = useRef<number[] | null>(null);
+
+  const [userProfile, setUserProfile] = useState<UserProfile>(() =>
+    loadUserProfile()
+  );
 
   const [activeTab, setActiveTab] = useState<StudioMode>('translate');
   const [recognitionMode, setRecognitionMode] =
@@ -141,13 +170,17 @@ export default function App() {
   const [wordPrediction, setWordPrediction] =
     useState<WordPredictionResult | null>(null);
   const [wordBufferSize, setWordBufferSize] = useState(0);
-  const [confidenceThreshold, setConfidenceThreshold] = useState(0.55);
+  const [confidenceThreshold, setConfidenceThreshold] = useState(
+    () => userProfile.defaultConfidenceGate
+  );
   const [captureTriggerId, setCaptureTriggerId] = useState(0);
   const [isCapturingWord, setIsCapturingWord] = useState(false);
   const [captureProgress, setCaptureProgress] = useState(0);
 
   // Gloss Buffer + Translated Sentence + Auto-Speak
-  const [language, setLanguage] = useState<OutputLanguage>('en');
+  const [language, setLanguage] = useState<OutputLanguage>(
+    () => userProfile.preferredLanguage
+  );
   const [tokens, setTokens] = useState<TranscriptToken[]>([]);
   const [lockedTone, setLockedTone] = useState<FacialExpression>('neutral');
   const [translatedSentence, setTranslatedSentence] = useState('');
@@ -525,6 +558,13 @@ export default function App() {
     setCustomSigns([]);
   }, []);
 
+  const handleSaveProfile = useCallback((next: UserProfile) => {
+    saveUserProfile(next);
+    setUserProfile(next);
+    setLanguage(next.preferredLanguage);
+    setConfidenceThreshold(next.defaultConfidenceGate);
+  }, []);
+
   const localizedBackendOutput = useMemo(() => {
     if (!translatedSentence) return null;
     if (language === translatedSentenceLang) {
@@ -672,6 +712,7 @@ export default function App() {
             backendHealth={backendHealth}
             recognitionMode={recognitionMode}
             onRecognitionModeChange={setRecognitionMode}
+            onOpenEmergency={() => setActiveTab('emergency')}
           />
         )}
 
@@ -687,7 +728,9 @@ export default function App() {
         {/* Persistent Vision Stage + Active Mode Panel */}
         <div
           className={
-            activeTab === 'twoway'
+            activeTab === 'twoway' ||
+            activeTab === 'emergency' ||
+            activeTab === 'profile'
               ? 'hidden'
               : `grid flex-1 gap-4 min-h-[400px] ${
                   activeTab === 'translate' && recognitionMode === 'quick-signs'
@@ -819,6 +862,33 @@ export default function App() {
             onSttLocaleChange={speech.setSttLocale}
             onToggleListening={speech.toggleListening}
             onClearCaptions={speech.clearCaptions}
+          />
+        )}
+
+        {/* Dedicated Emergency Section */}
+        {activeTab === 'emergency' && (
+          <EmergencyPanel
+            profile={userProfile}
+            language={language}
+            onSpeakEmergency={(text, lang, fallbackText) =>
+              speech.speak(text, {
+                force: true,
+                language: lang,
+                tone: 'urgent',
+                fallbackText,
+              })
+            }
+            onStopSpeaking={speech.stopSpeaking}
+            onOpenProfile={() => setActiveTab('profile')}
+          />
+        )}
+
+        {/* Local User Profile & Emergency Contacts Dashboard */}
+        {activeTab === 'profile' && (
+          <ProfilePanel
+            profile={userProfile}
+            onSaveProfile={handleSaveProfile}
+            onOpenEmergency={() => setActiveTab('emergency')}
           />
         )}
 

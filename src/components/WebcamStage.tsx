@@ -83,7 +83,13 @@ const FRAMING_BADGE_INTERVAL_MS = 250; // ~4 Hz React status pill update
 
 type FramingState = 'ok' | 'adjust';
 
-export type StudioMode = 'translate' | 'teach' | 'practice' | 'twoway';
+export type StudioMode =
+  | 'translate'
+  | 'teach'
+  | 'practice'
+  | 'twoway'
+  | 'emergency'
+  | 'profile';
 export type RecognitionMode = 'isl-words' | 'quick-signs';
 
 export type TrackingStatus =
