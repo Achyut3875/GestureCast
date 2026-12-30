@@ -24,6 +24,7 @@ import numpy as np
 SEQ_LEN = 30
 NUM_FEATURES = 159
 POSE_INDICES = [0, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+SUPPORTED_VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm"}
 
 BASE_DIR = Path(__file__).resolve().parent
 MP_CACHE_DIR = BASE_DIR / "models" / ".mp_cache"

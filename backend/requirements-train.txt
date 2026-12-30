@@ -1,0 +1,8 @@
+# Full local training dependencies (for `backend/train_local.py` and `backend/export_onnx.py`)
+-r requirements.txt
+tensorflow-cpu>=2.16.0
+onnx>=1.16.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+matplotlib>=3.9.0
+seaborn>=0.13.0

@@ -10,6 +10,7 @@ Loads the 262-class ISL temporal GRU model (`gesturecast_words.keras`),
 
 from __future__ import annotations
 
+import gc
 import json
 import math
 import os
@@ -25,7 +26,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import joblib
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -42,11 +42,13 @@ from video_extractor import SUPPORTED_VIDEO_EXTENSIONS, extract_video_sequence
 BASE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = BASE_DIR / "models"
 
+ONNX_MODEL_PATH = MODELS_DIR / "gesturecast_words.onnx"
 MODEL_PATH = MODELS_DIR / "gesturecast_words.keras"
 ENCODER_PATH = MODELS_DIR / "words_label_encoder.pkl"
 CONFIG_PATH = MODELS_DIR / "words_config.json"
 DEBUG_LOG_PATH = BASE_DIR / "debug_log.json"
 DEBUG_LOG_MAX_ENTRIES = 20
+MAX_UPLOAD_VIDEO_BYTES = 25 * 1024 * 1024  # 25 MB safety cap per video file
 
 DEFAULT_SEQ_LEN = 30
 DEFAULT_NUM_FEATURES = 159
@@ -221,6 +223,10 @@ NEED_ITEMS = {
 class WordModelState:
     def __init__(self) -> None:
         self.model: Any = None
+        self.onnx_session: Any = None
+        self.onnx_input_name: str = "input_sequence"
+        self.onnx_output_name: str = "probabilities"
+        self.runtime: str = "none"
         self.label_encoder: Any = None
         self.config: dict[str, Any] = {}
         self.seq_len: int = DEFAULT_SEQ_LEN
@@ -233,13 +239,16 @@ class WordModelState:
         self.load_error: str | None = None
 
     def load(self) -> None:
-        missing = [
-            p.name for p in (MODEL_PATH, ENCODER_PATH, CONFIG_PATH) if not p.exists()
-        ]
-        if missing:
+        if not CONFIG_PATH.exists():
+            self.model_loaded = False
+            self.load_error = "Missing words_config.json in backend/models/."
+            print(f"[GestureCast API] WARNING: {self.load_error}")
+            return
+
+        if not ONNX_MODEL_PATH.exists() and not MODEL_PATH.exists():
             self.model_loaded = False
             self.load_error = (
-                f"Missing word model artifact(s): {', '.join(missing)} in backend/models/."
+                "Missing model file (gesturecast_words.onnx or gesturecast_words.keras) in backend/models/."
             )
             print(f"[GestureCast API] WARNING: {self.load_error}")
             return
@@ -257,36 +266,82 @@ class WordModelState:
             self.normalization = str(self.config.get("normalization", "none"))
             config_classes = [str(c) for c in self.config.get("classes", [])]
 
-            # Load LabelEncoder (saved with sklearn 1.6.1); gracefully fallback to config classes if needed
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                try:
-                    self.label_encoder = joblib.load(ENCODER_PATH)
-                    self.classes = [str(c) for c in self.label_encoder.classes_]
-                except Exception:
+            # Prefer classes directly from words_config.json (zero sklearn/joblib RAM overhead).
+            # Only load words_label_encoder.pkl as a fallback when config_classes is absent.
+            self.label_encoder = None
+            if config_classes:
+                self.classes = config_classes
+            elif ENCODER_PATH.exists():
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
                     try:
-                        with ENCODER_PATH.open("rb") as f:
-                            self.label_encoder = pickle.load(f)
+                        import joblib
+
+                        self.label_encoder = joblib.load(ENCODER_PATH)
                         self.classes = [str(c) for c in self.label_encoder.classes_]
                     except Exception:
-                        self.label_encoder = None
-                        self.classes = config_classes
+                        try:
+                            with ENCODER_PATH.open("rb") as f:
+                                self.label_encoder = pickle.load(f)
+                            self.classes = [str(c) for c in self.label_encoder.classes_]
+                        except Exception:
+                            self.label_encoder = None
+                            self.classes = []
 
-            if not self.classes and config_classes:
-                self.classes = config_classes
+            self.model = None
+            self.onnx_session = None
+            self.runtime = "none"
 
-            import tensorflow as tf
+            # Prefer lightweight ONNX Runtime (uses ~60-90 MB RAM vs ~500 MB for TensorFlow)
+            if ONNX_MODEL_PATH.exists():
+                try:
+                    import onnxruntime as ort
 
-            self.model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+                    sess_opts = ort.SessionOptions()
+                    sess_opts.intra_op_num_threads = 1
+                    sess_opts.inter_op_num_threads = 1
+                    sess_opts.enable_mem_pattern = False
+                    sess_opts.enable_cpu_mem_arena = False
 
-            # Warm up inference graph once so the first live webcam prediction is instant
-            dummy = np.zeros((1, self.seq_len, self.num_features), dtype=np.float32)
-            _ = self.model(dummy, training=False)
+                    self.onnx_session = ort.InferenceSession(
+                        str(ONNX_MODEL_PATH),
+                        sess_options=sess_opts,
+                        providers=["CPUExecutionProvider"],
+                    )
+                    self.onnx_input_name = self.onnx_session.get_inputs()[0].name
+                    self.onnx_output_name = self.onnx_session.get_outputs()[0].name
+                    self.runtime = "onnxruntime"
+
+                    dummy = np.zeros(
+                        (1, self.seq_len, self.num_features), dtype=np.float32
+                    )
+                    _ = self.onnx_session.run(
+                        [self.onnx_output_name], {self.onnx_input_name: dummy}
+                    )
+                except Exception as onnx_exc:
+                    print(
+                        f"[GestureCast API] WARNING: ONNX load failed ({onnx_exc}); falling back to Keras."
+                    )
+                    self.onnx_session = None
+
+            if self.onnx_session is None:
+                if not MODEL_PATH.exists():
+                    raise RuntimeError(
+                        "ONNX Runtime failed to load and gesturecast_words.keras is missing."
+                    )
+                import tensorflow as tf
+
+                self.model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+                self.runtime = "tensorflow"
+                dummy = np.zeros((1, self.seq_len, self.num_features), dtype=np.float32)
+                _ = self.model(dummy, training=False)
 
             self.model_loaded = True
             self.load_error = None
+            gc.collect()
             print(
-                f"[GestureCast API] Loaded GRU word model: shape=(None, {self.seq_len}, {self.num_features}), "
+                f"[GestureCast API] Loaded word model ({self.runtime}): "
+                f"shape=(None, {self.seq_len}, {self.num_features}), "
                 f"classes={len(self.classes)}, normalization={self.normalization}."
             )
         except Exception as exc:  # pragma: no cover
@@ -392,12 +447,18 @@ class WordModelState:
             print(f"[GestureCast API] Failed to write debug_log.json: {exc}")
 
     def predict_word(self, sequence: list[list[float | None]], top_k: int = 3) -> dict[str, Any]:
-        if not self.model_loaded or self.model is None:
+        if not self.model_loaded or (self.onnx_session is None and self.model is None):
             raise RuntimeError(self.load_error or "Word GRU model is not loaded.")
 
         x, diag = self.prepare_sequence(sequence)
-        probs_tensor = self.model(x, training=False)
-        probs = np.asarray(probs_tensor.numpy()[0], dtype=np.float32)
+        if self.onnx_session is not None:
+            raw_probs = self.onnx_session.run(
+                [self.onnx_output_name], {self.onnx_input_name: x}
+            )[0][0]
+            probs = np.asarray(raw_probs, dtype=np.float32)
+        else:
+            probs_tensor = self.model(x, training=False)
+            probs = np.asarray(probs_tensor.numpy()[0], dtype=np.float32)
         probs = np.nan_to_num(probs, nan=0.0, posinf=0.0, neginf=0.0)
 
         k = min(top_k, len(probs))
@@ -733,6 +794,7 @@ def root() -> dict[str, Any]:
     return {
         "service": "GestureCast ISL Word-Level API",
         "status": "ok",
+        "runtime": state.runtime,
         "model_loaded": state.model_loaded,
         "num_classes": len(state.classes),
         "health": "/health",
@@ -744,6 +806,7 @@ def root() -> dict[str, Any]:
 def health() -> dict[str, Any]:
     return {
         "status": "ok",
+        "runtime": state.runtime,
         "model_loaded": state.model_loaded,
         "seq_len": state.seq_len,
         "num_features": state.num_features,
@@ -753,7 +816,7 @@ def health() -> dict[str, Any]:
         "classes": state.classes,
         "gemini_enabled": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
         "message": (
-            f"Word GRU model ready ({len(state.classes)} ISL classes)"
+            f"Word BiGRU ready via {state.runtime} ({len(state.classes)} ISL classes)"
             if state.model_loaded
             else state.load_error or "Word model not loaded"
         ),
@@ -882,10 +945,14 @@ async def upload_sign_video(
             if not content:
                 failed_files.append(f"{original_name} (empty file)")
                 continue
+            if len(content) > MAX_UPLOAD_VIDEO_BYTES:
+                failed_files.append(f"{original_name} (exceeds 25 MB limit)")
+                continue
 
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
                 tmp.write(content)
                 tmp_path = Path(tmp.name)
+            del content
 
             seq = extract_video_sequence(tmp_path, seq_len=state.seq_len)
             if seq.shape != (state.seq_len, state.num_features):
@@ -907,6 +974,7 @@ async def upload_sign_video(
                     tmp_path.unlink()
                 except OSError:
                     pass
+            gc.collect()
 
     counts = _get_recorded_word_counts()
     total_clips_for_word = counts.get(clean_word, 0)
@@ -954,6 +1022,14 @@ def retrain_words() -> dict[str, Any]:
         # Immediately hot-reload newly trained BiGRU into live memory
         state.load()
         return summary
+    except ImportError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                f"On-server training is disabled in lightweight cloud mode ({exc}). "
+                "Train locally with backend/requirements-train.txt and push backend/models/ to GitHub."
+            ),
+        ) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:

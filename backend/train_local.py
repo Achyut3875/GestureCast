@@ -249,6 +249,12 @@ def train_local_word_model(min_clips_per_word: int = 3) -> dict[str, Any]:
 
     model.save(MODEL_PATH)
     joblib.dump(encoder, ENCODER_PATH)
+    try:
+        from export_onnx import export_keras_to_onnx
+
+        export_keras_to_onnx(MODEL_PATH, MODELS_DIR / "gesturecast_words.onnx", verify=False)
+    except Exception as onnx_exc:
+        print(f"[Local BiGRU] Skipped ONNX auto-export: {onnx_exc}")
     CONFIG_PATH.write_text(
         json.dumps(
             {

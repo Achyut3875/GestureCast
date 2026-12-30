@@ -1,12 +1,11 @@
+# Lean cloud inference dependencies (~120 MB RAM on Render Free 512 MB)
+# Uses ONNX Runtime instead of TensorFlow so Render Free stays well under 512 MB.
+# For local model retraining on your laptop, install `backend/requirements-train.txt`.
 fastapi>=0.115.0
-uvicorn[standard]>=0.32.0
-pydantic>=2.9.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
 python-multipart>=0.0.9
-tensorflow-cpu>=2.16.0
-scikit-learn>=1.6.1
-joblib>=1.4.0
 numpy>=1.26.0
+onnxruntime>=1.19.0
 opencv-python-headless>=4.10.0
 mediapipe>=0.10.14
-matplotlib>=3.9.0
-seaborn>=0.13.0
