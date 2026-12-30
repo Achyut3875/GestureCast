@@ -316,6 +316,196 @@ const PATTERN_TRANSLATIONS: Record<string, LocalizedPhrase> = {
   },
 };
 
+const ISL_WORD_TRANSLATIONS: Record<string, LocalizedPhrase> = {
+  ...SIGN_TRANSLATIONS,
+  bad: { hi: 'बुरा', or: 'ଖରାପ', romanizedOr: 'Kharapa' },
+  doctor: { hi: 'डॉक्टर', or: 'ଡାକ୍ତର', romanizedOr: 'Daktara' },
+  family: { hi: 'परिवार', or: 'ପରିବାର', romanizedOr: 'Paribara' },
+  father: { hi: 'पिता', or: 'ବାପା', romanizedOr: 'Bapa' },
+  friend: { hi: 'दोस्त', or: 'ସାଙ୍ଗ', romanizedOr: 'Sanga' },
+  good: { hi: 'अच्छा', or: 'ଭଲ', romanizedOr: 'Bhala' },
+  goodafternoon: { hi: 'शुभ दोपहर', or: 'ଶୁଭ ଅପରାହ୍ନ', romanizedOr: 'Shubha aparahna' },
+  'good afternoon': { hi: 'शुभ दोपहर', or: 'ଶୁଭ ଅପରାହ୍ନ', romanizedOr: 'Shubha aparahna' },
+  goodevening: { hi: 'शुभ संध्या', or: 'ଶୁଭ ସନ୍ଧ୍ୟା', romanizedOr: 'Shubha sandhya' },
+  'good evening': { hi: 'शुभ संध्या', or: 'ଶୁଭ ସନ୍ଧ୍ୟା', romanizedOr: 'Shubha sandhya' },
+  goodmorning: { hi: 'सुप्रभात', or: 'ଶୁଭ ସକାଳ', romanizedOr: 'Shubha sakala' },
+  'good morning': { hi: 'सुप्रभात', or: 'ଶୁଭ ସକାଳ', romanizedOr: 'Shubha sakala' },
+  goodnight: { hi: 'शुभ रात्रि', or: 'ଶୁଭ ରାତ୍ରି', romanizedOr: 'Shubha ratri' },
+  'good night': { hi: 'शुभ रात्रि', or: 'ଶୁଭ ରାତ୍ରି', romanizedOr: 'Shubha ratri' },
+  happy: { hi: 'खुश', or: 'ଖୁସି', romanizedOr: 'Khusi' },
+  healthy: { hi: 'स्वस्थ', or: 'ସୁସ୍ଥ', romanizedOr: 'Sustha' },
+  hospital: { hi: 'अस्पताल', or: 'ଡାକ୍ତରଖାନା', romanizedOr: 'Daktarkhana' },
+  house: { hi: 'घर', or: 'ଘର', romanizedOr: 'Ghara' },
+  howareyou: {
+    hi: 'आप कैसे हैं?',
+    or: 'ଆପଣ କେମିତି ଅଛନ୍ତି?',
+    romanizedOr: 'Apana kemiti achhanti?',
+  },
+  'how are you': {
+    hi: 'आप कैसे हैं?',
+    or: 'ଆପଣ କେମିତି ଅଛନ୍ତି?',
+    romanizedOr: 'Apana kemiti achhanti?',
+  },
+  i: { hi: 'मैं', or: 'ମୁଁ', romanizedOr: 'Mu' },
+  medicine: { hi: 'दवाई', or: 'ଔଷଧ', romanizedOr: 'Aushadha' },
+  money: { hi: 'पैसे', or: 'ଟଙ୍କା', romanizedOr: 'Tanka' },
+  mother: { hi: 'माँ', or: 'ମାଆ', romanizedOr: 'Maa' },
+  police: { hi: 'पुलिस', or: 'ପୋଲିସ୍', romanizedOr: 'Police' },
+  sad: { hi: 'उदास', or: 'ଦୁଃଖିତ', romanizedOr: 'Dukhita' },
+  school: { hi: 'स्कूल', or: 'ବିଦ୍ୟାଳୟ', romanizedOr: 'Bidyalaya' },
+  sick: { hi: 'बीमार', or: 'ଅସୁସ୍ଥ', romanizedOr: 'Asustha' },
+  student: { hi: 'छात्र', or: 'ଛାତ୍ର', romanizedOr: 'Chhatra' },
+  teacher: { hi: 'शिक्षक', or: 'ଶିକ୍ଷକ', romanizedOr: 'Shikshaka' },
+  telephone: { hi: 'फ़ोन', or: 'ଫୋନ୍', romanizedOr: 'Phone' },
+  thankyou: { hi: 'धन्यवाद', or: 'ଧନ୍ୟବାଦ', romanizedOr: 'Dhanyabad' },
+  today: { hi: 'आज', or: 'ଆଜି', romanizedOr: 'Aji' },
+  tomorrow: { hi: 'कल', or: 'ଆସନ୍ତାକାଲି', romanizedOr: 'Asantakali' },
+  university: { hi: 'विश्वविद्यालय', or: 'ବିଶ୍ୱବିଦ୍ୟାଳୟ', romanizedOr: 'Bishwabidyalaya' },
+  we: { hi: 'हम', or: 'ଆମେ', romanizedOr: 'Ame' },
+  you: { hi: 'आप', or: 'ଆପଣ', romanizedOr: 'Apana' },
+};
+
+const ISL_SENTENCE_TRANSLATIONS: Record<string, LocalizedPhrase> = {
+  'hello, i am sick and need to go to the hospital.': {
+    hi: 'नमस्ते, मैं बीमार हूँ और मुझे अस्पताल जाना है।',
+    or: 'ନମସ୍କାର, ମୁଁ ଅସୁସ୍ଥ ଏବଂ ମୋତେ ଡାକ୍ତରଖାନା ଯିବାକୁ ପଡ଼ିବ।',
+    romanizedOr: 'Namaskar, mu asustha ebong mote daktarkhana jibaku padiba.',
+  },
+  'good morning, i am sick and need medicine.': {
+    hi: 'सुप्रभात, मैं बीमार हूँ और मुझे दवाई चाहिए।',
+    or: 'ଶୁଭ ସକାଳ, ମୁଁ ଅସୁସ୍ଥ ଏବଂ ମୋତେ ଔଷଧ ଦରକାର।',
+    romanizedOr: 'Shubha sakala, mu asustha ebong mote aushadha darakar.',
+  },
+  'hello, i am a student at the university.': {
+    hi: 'नमस्ते, मैं विश्वविद्यालय का छात्र हूँ।',
+    or: 'ନମସ୍କାର, ମୁଁ ବିଶ୍ୱବିଦ୍ୟାଳୟର ଜଣେ ଛାତ୍ର।',
+    romanizedOr: 'Namaskar, mu bishwabidyalayara jane chhatra.',
+  },
+  'good morning, how are you?': {
+    hi: 'सुप्रभात, आप कैसे हैं?',
+    or: 'ଶୁଭ ସକାଳ, ଆପଣ କେମିତି ଅଛନ୍ତି?',
+    romanizedOr: 'Shubha sakala, apana kemiti achhanti?',
+  },
+  'i am sick and need to go to the hospital.': {
+    hi: 'मैं बीमार हूँ और मुझे अस्पताल जाना है।',
+    or: 'ମୁଁ ଅସୁସ୍ଥ ଏବଂ ମୋତେ ଡାକ୍ତରଖାନା ଯିବାକୁ ପଡ଼ିବ।',
+    romanizedOr: 'Mu asustha ebong mote daktarkhana jibaku padiba.',
+  },
+  'i am sick and need medicine.': {
+    hi: 'मैं बीमार हूँ और मुझे दवाई चाहिए।',
+    or: 'ମୁଁ ଅସୁସ୍ଥ ଏବଂ ମୋତେ ଔଷଧ ଦରକାର।',
+    romanizedOr: 'Mu asustha ebong mote aushadha darakar.',
+  },
+  'i need doctor.': {
+    hi: 'मुझे डॉक्टर चाहिए।',
+    or: 'ମୋତେ ଡାକ୍ତର ଦରକାର।',
+    romanizedOr: 'Mote daktara darakar.',
+  },
+  'i need medicine.': {
+    hi: 'मुझे दवाई चाहिए।',
+    or: 'ମୋତେ ଔଷଧ ଦରକାର।',
+    romanizedOr: 'Mote aushadha darakar.',
+  },
+  'i need help.': {
+    hi: 'मुझे मदद चाहिए।',
+    or: 'ମୋତେ ସାହାଯ୍ୟ ଦରକାର।',
+    romanizedOr: 'Mote sahajya darakar.',
+  },
+  'i need police.': {
+    hi: 'मुझे पुलिस चाहिए।',
+    or: 'ମୋତେ ପୋଲିସ୍ ଦରକାର।',
+    romanizedOr: 'Mote police darakar.',
+  },
+  'i am happy.': {
+    hi: 'मैं खुश हूँ।',
+    or: 'ମୁଁ ଖୁସି ଅଛି।',
+    romanizedOr: 'Mu khusi achhi.',
+  },
+  'i am sad.': {
+    hi: 'मैं उदास हूँ।',
+    or: 'ମୁଁ ଦୁଃଖିତ ଅଛି।',
+    romanizedOr: 'Mu dukhita achhi.',
+  },
+  'i am healthy.': {
+    hi: 'मैं स्वस्थ हूँ।',
+    or: 'ମୁଁ ସୁସ୍ଥ ଅଛି।',
+    romanizedOr: 'Mu sustha achhi.',
+  },
+  'i am sick.': {
+    hi: 'मैं बीमार हूँ।',
+    or: 'ମୁଁ ଅସୁସ୍ଥ ଅଛି।',
+    romanizedOr: 'Mu asustha achhi.',
+  },
+  'how are you?': {
+    hi: 'आप कैसे हैं?',
+    or: 'ଆପଣ କେମିତି ଅଛନ୍ତି?',
+    romanizedOr: 'Apana kemiti achhanti?',
+  },
+  'thank you.': {
+    hi: 'धन्यवाद।',
+    or: 'ଧନ୍ୟବାଦ।',
+    romanizedOr: 'Dhanyabad.',
+  },
+  'hello.': {
+    hi: 'नमस्ते।',
+    or: 'ନମସ୍କାର।',
+    romanizedOr: 'Namaskar.',
+  },
+};
+
+export function localizeIslSentence(
+  englishSentence: string,
+  glosses: string[],
+  language: OutputLanguage
+): { displayText: string; fallbackSpeechText: string } {
+  const cleanEn = englishSentence.trim();
+  if (!cleanEn || language === 'en') {
+    return { displayText: cleanEn, fallbackSpeechText: cleanEn };
+  }
+
+  const exact = ISL_SENTENCE_TRANSLATIONS[cleanEn.toLowerCase()];
+  if (exact) {
+    return {
+      displayText: exact[language],
+      fallbackSpeechText:
+        language === 'or' ? exact.romanizedOr ?? cleanEn : cleanEn,
+    };
+  }
+
+  const translatedParts = glosses
+    .map((g) => g.trim().toLowerCase())
+    .filter(Boolean)
+    .map((tok) => {
+      const entry = ISL_WORD_TRANSLATIONS[tok];
+      return entry ? entry[language] : tok;
+    });
+
+  if (translatedParts.length === 0) {
+    return { displayText: cleanEn, fallbackSpeechText: cleanEn };
+  }
+
+  const endsQuestion = cleanEn.endsWith('?');
+  const joined = translatedParts.join(' ');
+  const displayText = /[?!।.]$/.test(joined)
+    ? joined
+    : `${joined}${endsQuestion ? '?' : '।'}`;
+
+  const romanizedParts = glosses
+    .map((g) => g.trim().toLowerCase())
+    .filter(Boolean)
+    .map((tok) => {
+      const entry = ISL_WORD_TRANSLATIONS[tok];
+      if (!entry) return tok;
+      return language === 'or' ? entry.romanizedOr ?? tok : tok;
+    });
+
+  return {
+    displayText,
+    fallbackSpeechText:
+      language === 'or' ? romanizedParts.join(' ') : cleanEn,
+  };
+}
+
 export function translateSingleSign(
   label: string,
   language: OutputLanguage

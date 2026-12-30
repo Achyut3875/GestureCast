@@ -640,7 +640,9 @@ def translate_glosses_offline(raw_glosses: list[str]) -> str:
     return sentence
 
 
-def translate_glosses_with_gemini(glosses: list[str]) -> str | None:
+def translate_glosses_with_gemini(
+    glosses: list[str], language: str = "en"
+) -> str | None:
     """Calls Gemini REST API if GEMINI_API_KEY is set; returns None on any failure."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -650,13 +652,24 @@ def translate_glosses_with_gemini(glosses: list[str]) -> str | None:
     if not clean:
         return None
 
+    target_lang_map = {
+        "en": "English",
+        "hi": "Hindi (in Devanagari script)",
+        "or": "Odia (in Odia script)",
+    }
+    target_lang = target_lang_map.get(language.lower(), "English")
+    prompt_text = (
+        f"Convert this sequence of Indian Sign Language (ISL) word glosses into a "
+        f"single natural, grammatically correct {target_lang} sentence. Output only the sentence."
+    )
+
     payload = {
         "contents": [
             {
                 "parts": [
                     {
                         "text": (
-                            f"{GEMINI_SYSTEM_PROMPT}\n\n"
+                            f"{prompt_text}\n\n"
                             f"ISL glosses: {', '.join(clean)}"
                         )
                     }
@@ -764,6 +777,10 @@ class TranslateSentenceRequest(BaseModel):
         ...,
         description="Ordered list of recognized ISL word glosses.",
     )
+    language: str = Field(
+        default="en",
+        description="Target output language code: en, hi, or or.",
+    )
 
 
 class TranslateSentenceResponse(BaseModel):
@@ -844,7 +861,7 @@ def translate_sentence(req: TranslateSentenceRequest) -> TranslateSentenceRespon
     if not clean_glosses:
         return TranslateSentenceResponse(sentence="", glosses=[], source="fallback")
 
-    llm_sentence = translate_glosses_with_gemini(clean_glosses)
+    llm_sentence = translate_glosses_with_gemini(clean_glosses, req.language)
     if llm_sentence:
         return TranslateSentenceResponse(
             sentence=llm_sentence,

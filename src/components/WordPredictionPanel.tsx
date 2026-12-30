@@ -16,6 +16,7 @@ import {
 
 interface WordPredictionPanelProps {
   backendModelLoaded: boolean;
+  backendConnecting?: boolean;
   isCameraActive: boolean;
   handsVisible: boolean;
   bufferSize: number;
@@ -40,6 +41,7 @@ const DEMO_SEQUENCES: Array<{ label: string; words: string[] }> = [
 
 export function WordPredictionPanel({
   backendModelLoaded,
+  backendConnecting = false,
   isCameraActive,
   handsVisible,
   bufferSize,
@@ -96,10 +98,16 @@ export function WordPredictionPanel({
             className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide ${
               backendModelLoaded
                 ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-300'
-                : 'border-amber-500/40 bg-amber-950/50 text-amber-300'
+                : backendConnecting
+                  ? 'border-cyan-500/40 bg-cyan-950/50 text-cyan-300 animate-pulse'
+                  : 'border-amber-500/40 bg-amber-950/50 text-amber-300'
             }`}
           >
-            {backendModelLoaded ? '97.6% VAL' : 'OFFLINE'}
+            {backendModelLoaded
+              ? '97.6% VAL'
+              : backendConnecting
+                ? 'WAKING...'
+                : 'OFFLINE'}
           </span>
         </div>
 

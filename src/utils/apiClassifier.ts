@@ -8,7 +8,11 @@ export const UPPER_BODY_POSE_INDICES = [
   0, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
 ] as const;
 
-export type BackendConnectionStatus = 'connected' | 'no-model' | 'offline';
+export type BackendConnectionStatus =
+  | 'connecting'
+  | 'connected'
+  | 'no-model'
+  | 'offline';
 
 export interface BackendHealth {
   status: BackendConnectionStatus;
@@ -181,7 +185,7 @@ export function buildHolisticFrameVector(
  */
 export async function checkBackendHealth(): Promise<BackendHealth> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 2000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
   try {
     const res = await fetch(`${API_BASE}/health`, {
@@ -243,7 +247,7 @@ export async function predictWordSequence(
   sequence: number[][]
 ): Promise<WordPredictionResult | null> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 2500);
+  const timeoutId = window.setTimeout(() => controller.abort(), 5000);
 
   try {
     const res = await fetch(`${API_BASE}/predict-word`, {
@@ -276,7 +280,8 @@ export async function predictWordSequence(
  * Falls back cleanly client-side if the Python server is unreachable.
  */
 export async function translateGlossSentence(
-  glosses: string[]
+  glosses: string[],
+  language: 'en' | 'hi' | 'or' = 'en'
 ): Promise<TranslateSentenceResult> {
   const clean = glosses.map((g) => g.trim()).filter(Boolean);
   if (clean.length === 0) {
@@ -284,13 +289,13 @@ export async function translateGlossSentence(
   }
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 6000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
   try {
     const res = await fetch(`${API_BASE}/translate-sentence`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ glosses: clean }),
+      body: JSON.stringify({ glosses: clean, language }),
       signal: controller.signal,
     });
     if (res.ok) {

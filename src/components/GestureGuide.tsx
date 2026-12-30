@@ -59,7 +59,7 @@ export function GestureGuide({
 
       {isOpen && (
         <div className="border-t border-slate-800/70 px-4 py-3">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 xl:grid-cols-10">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
             {BUILT_IN_GESTURES.map((gesture) => {
               const isActive = activeLabel === gesture.label;
               const localized =
@@ -76,28 +76,30 @@ export function GestureGuide({
                       : 'border-slate-800/80 bg-slate-950/60 hover:border-slate-700'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="flex items-start gap-2">
                     <span
-                      className="text-lg leading-none"
+                      className="text-lg leading-none shrink-0 mt-0.5"
                       role="img"
                       aria-label={gesture.label}
                     >
                       {gesture.emoji}
                     </span>
-                    <span
-                      className={`truncate text-xs sm:text-sm font-bold ${
-                        isActive ? 'text-cyan-200' : 'text-white'
-                      }`}
-                    >
-                      {gesture.label}
-                    </span>
-                  </div>
-                  {localized && (
-                    <div className="mt-0.5 truncate text-[11px] font-semibold text-cyan-300/90">
-                      {localized}
+                    <div className="min-w-0">
+                      <div
+                        className={`text-xs sm:text-sm font-bold leading-tight ${
+                          isActive ? 'text-cyan-200' : 'text-white'
+                        }`}
+                      >
+                        {gesture.label}
+                      </div>
+                      {localized && (
+                        <div className="mt-0.5 text-[11px] font-semibold leading-snug text-cyan-300/90">
+                          {localized}
+                        </div>
+                      )}
                     </div>
-                  )}
-                  <p className="mt-1 text-[10px] leading-snug text-slate-400 group-hover:text-slate-300">
+                  </div>
+                  <p className="mt-1.5 text-[11px] leading-snug text-slate-400 group-hover:text-slate-300">
                     {gesture.poseHint}
                   </p>
                 </div>

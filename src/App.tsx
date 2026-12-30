@@ -40,6 +40,7 @@ import {
 import {
   type OutputLanguage,
   buildLocalizedSentence,
+  localizeIslSentence,
   translateSingleSign,
 } from './utils/translations';
 import {
@@ -110,7 +111,7 @@ export default function App() {
   const [recognitionMode, setRecognitionMode] =
     useState<RecognitionMode>('isl-words');
   const [backendHealth, setBackendHealth] = useState<BackendHealth>({
-    status: 'offline',
+    status: 'connecting',
     modelLoaded: false,
     seqLen: WORD_SEQ_LEN,
     numFeatures: WORD_NUM_FEATURES,
@@ -141,6 +142,8 @@ export default function App() {
   const [tokens, setTokens] = useState<TranscriptToken[]>([]);
   const [lockedTone, setLockedTone] = useState<FacialExpression>('neutral');
   const [translatedSentence, setTranslatedSentence] = useState('');
+  const [translatedSentenceLang, setTranslatedSentenceLang] =
+    useState<OutputLanguage>('en');
   const [translationSource, setTranslationSource] = useState<
     'llm' | 'fallback' | null
   >(null);
@@ -329,21 +332,34 @@ export default function App() {
       const clean = glossList.map((g) => g.trim()).filter(Boolean);
       if (clean.length === 0) return;
 
-      const key = clean.join('|').toLowerCase();
+      const currentLang = languageRef.current;
+      const key = `${currentLang}:${clean.join('|').toLowerCase()}`;
       lastTranslatedKeyRef.current = key;
       setIsTranslating(true);
 
       try {
-        const result = await translateGlossSentence(clean);
+        const result = await translateGlossSentence(clean, currentLang);
+        const alreadyLocalized = result.source === 'llm' && currentLang !== 'en';
         setTranslatedSentence(result.sentence);
+        setTranslatedSentenceLang(alreadyLocalized ? currentLang : 'en');
         setTranslationSource(result.source);
 
         if (speakResult && result.sentence) {
-          speech.speak(result.sentence, {
-            force: true,
-            language: 'en',
-            tone: liveExpressionRef.current,
-          });
+          if (alreadyLocalized || currentLang === 'en') {
+            speech.speak(result.sentence, {
+              force: true,
+              language: currentLang,
+              tone: liveExpressionRef.current,
+            });
+          } else {
+            const loc = localizeIslSentence(result.sentence, clean, currentLang);
+            speech.speak(loc.displayText, {
+              force: true,
+              language: currentLang,
+              tone: liveExpressionRef.current,
+              fallbackText: loc.fallbackSpeechText,
+            });
+          }
         }
       } finally {
         setIsTranslating(false);
@@ -355,7 +371,7 @@ export default function App() {
   // Auto-Sentence Trigger: after 1.8s of no hands when gloss buffer is non-empty
   useEffect(() => {
     const glossWords = tokens.map((t) => t.text);
-    const key = glossWords.join('|').toLowerCase();
+    const key = `${language}:${glossWords.join('|').toLowerCase()}`;
 
     if (
       activeTab !== 'translate' ||
@@ -428,6 +444,7 @@ export default function App() {
     if (recognitionMode === 'quick-signs' && language !== 'en') {
       if (localQuickOutput.localizedText) {
         setTranslatedSentence(localQuickOutput.localizedText);
+        setTranslatedSentenceLang(language);
         setTranslationSource('fallback');
         speech.speak(localQuickOutput.localizedText, {
           force: true,
@@ -458,6 +475,7 @@ export default function App() {
   const handleClear = useCallback(() => {
     setTokens([]);
     setTranslatedSentence('');
+    setTranslatedSentenceLang('en');
     setTranslationSource(null);
     setLockedTone('neutral');
     lastTranslatedKeyRef.current = '';
@@ -498,16 +516,41 @@ export default function App() {
     setCustomSigns([]);
   }, []);
 
+  const localizedBackendOutput = useMemo(() => {
+    if (!translatedSentence) return null;
+    if (language === translatedSentenceLang) {
+      return {
+        displayText: translatedSentence,
+        fallbackSpeechText: translatedSentence,
+        englishSubtext: undefined as string | undefined,
+      };
+    }
+    const loc = localizeIslSentence(
+      translatedSentence,
+      tokens.map((t) => t.text),
+      language
+    );
+    return {
+      displayText: loc.displayText,
+      fallbackSpeechText: loc.fallbackSpeechText,
+      englishSubtext:
+        language !== 'en' && loc.displayText !== translatedSentence
+          ? translatedSentence
+          : undefined,
+    };
+  }, [language, tokens, translatedSentence, translatedSentenceLang]);
+
   const displayedSentence =
-    translatedSentence ||
+    localizedBackendOutput?.displayText ||
     (recognitionMode === 'quick-signs' ? localQuickOutput.localizedText : '');
 
   const secondaryEnglish =
-    !translatedSentence &&
+    localizedBackendOutput?.englishSubtext ??
+    (!translatedSentence &&
     recognitionMode === 'quick-signs' &&
     language !== 'en'
       ? localQuickOutput.smoothed.english
-      : undefined;
+      : undefined);
 
   const isLive =
     trackingStatus === 'tracking' || isCameraActive || speech.isListening;
@@ -684,6 +727,7 @@ export default function App() {
             <div className="lg:col-span-4 flex flex-col">
               <WordPredictionPanel
                 backendModelLoaded={backendHealth.modelLoaded}
+                backendConnecting={backendHealth.status === 'connecting'}
                 isCameraActive={isCameraActive}
                 handsVisible={handsVisible}
                 bufferSize={wordBufferSize}

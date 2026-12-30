@@ -38,6 +38,7 @@ export function TelemetryStrip({
   const { fps, handConfidence, faceCue, lighting } = telemetry;
 
   const isBackendOnline = backendHealth.status === 'connected';
+  const isBackendConnecting = backendHealth.status === 'connecting';
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/75 bg-slate-900/65 px-4 py-2.5 backdrop-blur-xl">
@@ -83,7 +84,9 @@ export function TelemetryStrip({
           title={
             isBackendOnline
               ? `FastAPI BiGRU ready (${backendHealth.numClasses} ISL words)`
-              : 'FastAPI backend offline — local Quick Signs active'
+              : isBackendConnecting
+                ? 'Connecting to FastAPI ML server...'
+                : 'FastAPI backend offline — local Quick Signs active'
           }
           className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-slate-400"
         >
@@ -91,11 +94,25 @@ export function TelemetryStrip({
             className={`h-2 w-2 rounded-full ${
               isBackendOnline
                 ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
-                : 'bg-slate-600'
+                : isBackendConnecting
+                  ? 'bg-cyan-400 animate-pulse'
+                  : 'bg-slate-600'
             }`}
           />
-          <span className={isBackendOnline ? 'text-emerald-300' : 'text-slate-500'}>
-            {isBackendOnline ? 'ML Server Connected' : 'Local Fallback'}
+          <span
+            className={
+              isBackendOnline
+                ? 'text-emerald-300'
+                : isBackendConnecting
+                  ? 'text-cyan-300'
+                  : 'text-slate-500'
+            }
+          >
+            {isBackendOnline
+              ? 'ML Server Connected'
+              : isBackendConnecting
+                ? 'Connecting...'
+                : 'Local Fallback'}
           </span>
         </div>
       </div>
