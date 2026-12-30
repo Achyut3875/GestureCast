@@ -728,6 +728,18 @@ def _get_recorded_word_counts() -> dict[str, int]:
     return counts
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "GestureCast ISL Word-Level API",
+        "status": "ok",
+        "model_loaded": state.model_loaded,
+        "num_classes": len(state.classes),
+        "health": "/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {

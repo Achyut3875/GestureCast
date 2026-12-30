@@ -14,18 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-import joblib
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-import seaborn as sns
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-import tensorflow as tf
-from tensorflow.keras import layers, models
 
 BASE_DIR = Path(__file__).resolve().parent
 RECORDED_DIR = BASE_DIR / "recorded_words"
@@ -135,6 +124,18 @@ def _augment_training_data(
 
 
 def train_local_word_model(min_clips_per_word: int = 3) -> dict[str, Any]:
+    import joblib
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+    from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import LabelEncoder
+    import tensorflow as tf
+    from tensorflow.keras import layers, models
+
     if not RECORDED_DIR.exists():
         raise ValueError("No recorded signs found yet. Record at least 2 words first.")
 
