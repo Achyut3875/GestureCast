@@ -1342,10 +1342,10 @@ export function WebcamStage({
 
   return (
     <div
-      className={`relative flex-1 min-h-[380px] w-full overflow-hidden rounded-3xl border bg-slate-900/70 shadow-2xl shadow-black/50 transition-colors ${
+      className={`studio-card relative flex-1 min-h-[380px] w-full overflow-hidden rounded-3xl transition-colors ${
         status === 'tracking'
-          ? 'border-cyan-500/40 shadow-cyan-950/40'
-          : 'border-slate-800/80'
+          ? '!border-cyan-400/55 shadow-cyan-500/20'
+          : ''
       }`}
     >
       <video
@@ -1371,27 +1371,11 @@ export function WebcamStage({
       {/* Top-Left Clean Status Pill */}
       <div className="absolute left-4 top-4 z-20 flex flex-wrap items-center gap-2">
         <div
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide backdrop-blur-md ${statusPill.pillClass}`}
+          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold tracking-wide backdrop-blur-md ${statusPill.pillClass}`}
         >
           <span className={`h-2 w-2 rounded-full ${statusPill.dotClass}`} />
           <span>{statusPill.text}</span>
         </div>
-
-        {isStreamReady && mode === 'translate' && recognitionMode === 'isl-words' && (
-          <div
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md ${
-              backendModelLoaded
-                ? 'border-emerald-400/35 bg-emerald-950/75 text-emerald-200'
-                : 'border-amber-400/35 bg-amber-950/75 text-amber-200'
-            }`}
-          >
-            <span>
-              {backendModelLoaded
-                ? 'ISL BiGRU · Holistic Tracking'
-                : 'Backend Offline · Quick Signs Active'}
-            </span>
-          </div>
-        )}
       </div>
 
       {isStreamReady && (
@@ -1512,38 +1496,38 @@ export function WebcamStage({
         </div>
       )}
 
-      {/* Sleek Hero Overlay when camera is standby */}
+      {/* Sleek Vibrant Hero Overlay when camera is standby */}
       {!isStreamReady && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.12),_rgba(2,6,23,0.97)_68%)] p-8 text-center">
-          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-cyan-400/30 bg-slate-900/90 shadow-2xl shadow-cyan-500/15">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.22),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(244,114,182,0.2),_transparent_55%),radial-gradient(ellipse_at_center,_rgba(129,140,248,0.16),_rgba(9,13,31,0.96)_70%)] p-8 text-center">
+          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-gradient text-slate-950 shadow-2xl shadow-indigo-500/35">
             {status === 'loading-model' || status === 'starting-camera' ? (
-              <Loader2 className="h-9 w-9 animate-spin text-cyan-400" />
+              <Loader2 className="h-9 w-9 animate-spin text-slate-950" />
             ) : status === 'error' ? (
-              <AlertCircle className="h-9 w-9 text-rose-400" />
+              <AlertCircle className="h-9 w-9 text-slate-950" />
             ) : (
               <>
-                <span className="animate-pulse-ring absolute inset-0 rounded-3xl border border-cyan-400/40" />
-                <Hand className="h-9 w-9 text-cyan-300" />
+                <span className="animate-pulse-ring absolute inset-0 rounded-3xl border-2 border-cyan-300/70" />
+                <Hand className="h-9 w-9 stroke-[2.4]" />
               </>
             )}
           </div>
 
           <h2 className="max-w-lg text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             {status === 'loading-model'
-              ? 'Loading MediaPipe Vision AI...'
+              ? 'Loading Vision AI...'
               : status === 'starting-camera'
                 ? 'Opening Webcam...'
                 : status === 'error'
                   ? 'Camera Permission Required'
-                  : 'Real-Time Sign Language to Voice'}
+                  : 'Sign Naturally. Speak Instantly.'}
           </h2>
 
-          <p className="mt-2.5 max-w-md text-sm text-slate-400 leading-relaxed">
+          <p className="mt-2.5 max-w-md text-sm text-indigo-100/75 leading-relaxed">
             {errorMessage
               ? errorMessage
               : status === 'loading-model'
-                ? 'Initializing Hand, Pose, and Face landmark tracking locally in your browser.'
-                : 'Start your webcam to translate ISL signs into natural English sentences and live spoken audio.'}
+                ? 'Initializing live hand, pose, and expression tracking in your browser.'
+                : 'Turn on your camera to translate signs into natural sentences and voice in English, Hindi, or Odia.'}
           </p>
 
           <button
@@ -1553,7 +1537,7 @@ export function WebcamStage({
               else onCameraActiveChange(true);
             }}
             disabled={status === 'loading-model' || status === 'starting-camera'}
-            className="mt-6 inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-8 py-3.5 text-base font-extrabold text-slate-950 shadow-xl shadow-cyan-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+            className="bg-cta-gradient mt-6 inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-base font-extrabold text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
           >
             {status === 'loading-model' || status === 'starting-camera' ? (
               <>
@@ -1568,9 +1552,9 @@ export function WebcamStage({
             )}
           </button>
 
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-800/90 bg-slate-900/60 px-4 py-1.5 text-xs text-slate-400">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            <span>MediaPipe Holistic · 97.6% ISL BiGRU · Instant Sentence Voice</span>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-4 py-1.5 text-xs font-medium text-indigo-100/80">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
+            <span>100% Live Browser Tracking · Voice in 3 Languages</span>
           </div>
         </div>
       )}

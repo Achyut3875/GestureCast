@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: dark;
@@ -9,53 +21,102 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: #020617;
+    background-color: #070b1a;
     color: #f8fafc;
     overflow-x: hidden;
   }
 }
 
-/* Custom sleek dark scrollbar */
+/* Vibrant multi-hue ambient backdrop */
+.bg-aurora {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(56, 189, 248, 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 5%, rgba(168, 85, 247, 0.2), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(244, 114, 182, 0.14), transparent 68%),
+    radial-gradient(ellipse 45% 40% at 92% 85%, rgba(52, 211, 153, 0.14), transparent 65%);
+}
+
+/* Soft translucent studio surface */
+.studio-card {
+  background: linear-gradient(
+    160deg var(--in-oklab),
+    rgba(20, 26, 52, 0.84),
+    rgba(11, 15, 34, 0.88)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 20px 45px -24px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+/* Smooth vivid brand gradient (safe oklch interpolation) */
+.bg-brand-gradient {
+  background: linear-gradient(
+    120deg var(--in-oklch),
+    #22d3ee 0%,
+    #818cf8 52%,
+    #f472b6 100%
+  );
+}
+
+.bg-cta-gradient {
+  background: linear-gradient(
+    115deg var(--in-oklch),
+    #22d3ee 0%,
+    #34d399 55%,
+    #a3e635 100%
+  );
+}
+
+/* Custom sleek colorful scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(15, 23, 42, 0.45);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
+  background: rgba(129, 140, 248, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.5);
+  background: rgba(244, 114, 182, 0.7);
 }
 
 /* Subtle pulse glow for live tracking & confirmation */
 @keyframes pulse-ring {
   0% {
     transform: scale(0.92);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   70% {
-    transform: scale(1.08);
+    transform: scale(1.12);
     opacity: 0;
   }
   100% {
-    transform: scale(1.08);
+    transform: scale(1.12);
     opacity: 0;
   }
 }
 
 .animate-pulse-ring {
-  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  animation: pulse-ring 1.9s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
 /* Native dialog backdrop styling */
 dialog::backdrop {
-  background: rgba(2, 6, 23, 0.78);
+  background: rgba(7, 11, 26, 0.78);
   backdrop-filter: blur(8px);
+}
+
+/* Accessibility: Forced Colors Mode safety */
+@media (forced-colors: active) {
+  .studio-card {
+    border: 1px solid CanvasText;
+  }
 }

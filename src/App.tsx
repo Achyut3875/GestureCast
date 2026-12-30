@@ -76,30 +76,39 @@ const TABS: Array<{
   label: string;
   hint: string;
   icon: typeof Subtitles;
+  activeClass: string;
 }> = [
   {
     id: 'translate',
     label: 'Translate',
     hint: 'Sign language to sentences & voice',
     icon: Subtitles,
+    activeClass:
+      'bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 text-slate-950 shadow-md shadow-cyan-500/25',
   },
   {
     id: 'teach',
     label: 'Teach',
-    hint: 'Record & train your own custom signs in 2s',
+    hint: 'Record or upload your own signs',
     icon: Sparkles,
+    activeClass:
+      'bg-gradient-to-r from-fuchsia-400 via-pink-400 to-rose-400 text-slate-950 shadow-md shadow-pink-500/25',
   },
   {
     id: 'practice',
     label: 'Practice',
     hint: 'Gamified mirror with live match % coaching',
     icon: GraduationCap,
+    activeClass:
+      'bg-gradient-to-r from-amber-300 via-orange-400 to-emerald-400 text-slate-950 shadow-md shadow-amber-500/25',
   },
   {
     id: 'twoway',
     label: 'Two-Way',
-    hint: 'Hearing person speaks → huge live captions for deaf user',
+    hint: 'Hearing person speaks → huge live captions',
     icon: ArrowRightLeft,
+    activeClass:
+      'bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 text-slate-950 shadow-md shadow-violet-500/25',
   },
 ];
 
@@ -556,38 +565,41 @@ export default function App() {
     trackingStatus === 'tracking' || isCameraActive || speech.isListening;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-950 text-slate-50">
-      {/* Subtle Ambient Background Glow */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.08),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(16,185,129,0.05),_transparent_50%)]" />
+    <div className="flex min-h-dvh flex-col bg-[#070b1a] text-slate-50">
+      {/* Vibrant Multi-Hue Aurora Background */}
+      <div className="bg-aurora pointer-events-none fixed inset-0" />
 
       {/* Clean Minimal Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/70 bg-slate-950/85 backdrop-blur-2xl">
-        <div className="mx-auto flex w-full max-w-[1520px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-indigo-400/15 bg-[#090e22]/80 backdrop-blur-2xl">
+        <div className="mx-auto flex w-full max-w-[1460px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Brand Wordmark */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20">
-              <Hand className="h-5 w-5 stroke-[2.5]" />
+            <div className="bg-brand-gradient flex h-10 w-10 items-center justify-center rounded-2xl text-slate-950 shadow-lg shadow-indigo-500/30">
+              <Hand className="h-5 w-5 stroke-[2.6]" />
             </div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Gesture<span className="text-cyan-400">Cast</span>
+                Gesture
+                <span className="bg-gradient-to-r from-cyan-300 via-violet-300 to-pink-300 bg-clip-text text-transparent">
+                  Cast
+                </span>
               </h1>
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2.5 w-2.5 rounded-full ${
                   trackingStatus === 'tracking'
-                    ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                    ? 'bg-emerald-400 shadow-[0_0_10px_#34d399]'
                     : isLive
                       ? 'bg-cyan-400 animate-pulse'
-                      : 'bg-slate-600'
+                      : 'bg-indigo-400/40'
                 }`}
               />
             </div>
           </div>
 
-          {/* 4-Tab Pill Navigation */}
+          {/* Colorful 4-Tab Pill Navigation */}
           <nav
             aria-label="Studio modes"
-            className="flex items-center rounded-2xl border border-slate-800/90 bg-slate-900/80 p-1"
+            className="flex items-center gap-1 rounded-2xl border border-indigo-300/15 bg-[#101633]/85 p-1 shadow-inner"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -599,10 +611,10 @@ export default function App() {
                   title={tab.hint}
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={isSelected ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm shadow-cyan-500/25'
-                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-white'
+                      ? tab.activeClass
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -612,7 +624,7 @@ export default function App() {
                       className={`rounded-full px-1.5 text-[10px] font-extrabold ${
                         isSelected
                           ? 'bg-slate-950/20 text-slate-950'
-                          : 'bg-fuchsia-500/25 text-fuchsia-200'
+                          : 'bg-pink-500/25 text-pink-200'
                       }`}
                     >
                       {customSigns.length}
@@ -627,10 +639,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setIsCameraActive((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
               isCameraActive
-                ? 'border border-slate-700 bg-slate-900 text-slate-200 hover:border-rose-500/50 hover:bg-rose-950/40 hover:text-rose-100'
-                : 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20 hover:brightness-110'
+                ? 'border border-rose-400/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25'
+                : 'bg-cta-gradient text-slate-950 shadow-md shadow-cyan-500/25 hover:brightness-110'
             }`}
           >
             {isCameraActive ? (
@@ -649,7 +661,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1520px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6">
+      <main className="relative z-10 mx-auto flex w-full max-w-[1460px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6">
         {activeTab === 'translate' && (
           <TelemetryStrip
             isCameraActive={isCameraActive}

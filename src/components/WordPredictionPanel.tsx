@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import {
-  Activity,
   Brain,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   CircleDot,
   Clock,
   Plus,
@@ -32,11 +33,40 @@ interface WordPredictionPanelProps {
   onLoadDemoGlosses: (words: string[]) => void;
 }
 
-const DEMO_SEQUENCES: Array<{ label: string; words: string[] }> = [
-  { label: 'Hospital', words: ['hello', 'i', 'sick', 'hospital'] },
-  { label: 'Doctor', words: ['goodmorning', 'i', 'sick', 'medicine'] },
-  { label: 'Student', words: ['hello', 'i', 'student', 'university'] },
-  { label: 'Greeting', words: ['goodmorning', 'howareyou'] },
+const DEMO_SEQUENCES: Array<{
+  label: string;
+  emoji: string;
+  words: string[];
+  chipClass: string;
+}> = [
+  {
+    label: 'Hospital',
+    emoji: '🏥',
+    words: ['hello', 'i', 'sick', 'hospital'],
+    chipClass:
+      'border-rose-400/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25',
+  },
+  {
+    label: 'Doctor',
+    emoji: '💊',
+    words: ['goodmorning', 'i', 'sick', 'medicine'],
+    chipClass:
+      'border-emerald-400/40 bg-emerald-500/15 text-emerald-100 hover:bg-emerald-500/25',
+  },
+  {
+    label: 'Student',
+    emoji: '🎓',
+    words: ['hello', 'i', 'student', 'university'],
+    chipClass:
+      'border-violet-400/40 bg-violet-500/15 text-violet-100 hover:bg-violet-500/25',
+  },
+  {
+    label: 'Greeting',
+    emoji: '👋',
+    words: ['goodmorning', 'howareyou'],
+    chipClass:
+      'border-amber-400/40 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25',
+  },
 ];
 
 export function WordPredictionPanel({
@@ -57,12 +87,12 @@ export function WordPredictionPanel({
   onLoadDemoGlosses,
 }: WordPredictionPanelProps) {
   const [manualWord, setManualWord] = useState('');
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const topConfidence = prediction?.confidence ?? 0;
   const topPct = Math.round(topConfidence * 100);
   const thresholdPct = Math.round(confidenceThreshold * 100);
   const passesGate = Boolean(prediction && topConfidence >= confidenceThreshold);
-  const bufferPct = Math.min(100, Math.round((bufferSize / WORD_SEQ_LEN) * 100));
 
   const handleManualSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,96 +105,104 @@ export function WordPredictionPanel({
   return (
     <aside
       aria-label="Live ISL Word Prediction"
-      className="flex h-full flex-col justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-900/75 p-5 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+      className="studio-card flex h-full flex-col justify-between gap-4 rounded-3xl p-5"
     >
       <div className="space-y-4">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5">
+        {/* Simple Vibrant Header */}
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-md shadow-violet-500/30">
               <Brain className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-white">
-                ISL BiGRU ({vocabulary.length > 0 ? vocabulary.length : 34} Words)
+              <h2 className="text-base font-extrabold tracking-tight text-white">
+                Word Recognition
               </h2>
-              <p className="text-[11px] text-slate-400">
-                Keep both shoulders visible for best accuracy
+              <p className="text-xs text-indigo-200/75">
+                {vocabulary.length > 0 ? vocabulary.length : 34} ISL signs ready
               </p>
             </div>
           </div>
 
           <span
-            className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide ${
+            className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide ${
               backendModelLoaded
-                ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-300'
+                ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200'
                 : backendConnecting
-                  ? 'border-cyan-500/40 bg-cyan-950/50 text-cyan-300 animate-pulse'
-                  : 'border-amber-500/40 bg-amber-950/50 text-amber-300'
+                  ? 'border-sky-400/45 bg-sky-500/15 text-sky-200 animate-pulse'
+                  : 'border-amber-400/45 bg-amber-500/15 text-amber-200'
             }`}
           >
             {backendModelLoaded
-              ? '97.6% VAL'
+              ? 'READY'
               : backendConnecting
                 ? 'WAKING...'
                 : 'OFFLINE'}
           </span>
         </div>
 
-        {/* Primary 2-Second Segmented Capture CTA */}
+        {/* Big Friendly Capture Button */}
         <button
           type="button"
           onClick={onTriggerCaptureWord}
           disabled={!isCameraActive || !backendModelLoaded || isCapturingWord}
-          className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl px-4 py-3.5 text-sm font-extrabold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${
+          className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl px-4 py-3.5 text-sm font-extrabold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
             isCapturingWord
-              ? 'border border-rose-400/60 bg-rose-950/60 text-rose-100'
-              : 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99]'
+              ? 'border border-rose-400/70 bg-rose-500/25 text-white'
+              : 'bg-brand-gradient text-slate-950 shadow-lg shadow-indigo-500/25 hover:brightness-110 active:scale-[0.99]'
           }`}
         >
           {isCapturingWord && (
             <span
-              className="pointer-events-none absolute inset-y-0 left-0 bg-rose-500/35 transition-all duration-100"
+              className="pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-rose-500/50 to-pink-400/50 transition-all duration-100"
               style={{ width: `${Math.round(captureProgress * 100)}%` }}
             />
           )}
           <CircleDot
-            className={`relative h-4 w-4 ${isCapturingWord ? 'animate-ping text-rose-400' : ''}`}
+            className={`relative h-4 w-4 ${isCapturingWord ? 'animate-ping text-rose-300' : ''}`}
           />
           <span className="relative">
             {isCapturingWord
-              ? `Signing... (${Math.round(captureProgress * 100)}%)`
-              : 'Capture 1 ISL Word (2s) · Space'}
+              ? `Signing... ${Math.round(captureProgress * 100)}%`
+              : 'Capture 1 Sign (2s) · Space'}
           </span>
         </button>
 
-        {/* Current Prediction Card */}
-        <div className="rounded-2xl border border-slate-800/90 bg-slate-950/80 p-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Live Prediction
+        {/* Clean Live Prediction Card */}
+        <div className="rounded-2xl border border-indigo-300/15 bg-[#0a0f24]/85 p-4">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold uppercase tracking-wider text-indigo-300/75">
+              Detected Sign
             </span>
             {passesGate ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                <CheckCircle2 className="h-3 w-3" />
-                Accepted
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                Added
+              </span>
+            ) : autoTranslateRemainingMs !== null ? (
+              <span className="inline-flex items-center gap-1 font-mono font-bold text-amber-300 animate-pulse">
+                <Clock className="h-3.5 w-3.5" />
+                {(autoTranslateRemainingMs / 1000).toFixed(1)}s
               </span>
             ) : (
-              <span className="font-mono text-[11px] text-slate-500">
-                <Activity className="mr-1 inline h-3 w-3 text-cyan-400" />
-                {bufferSize}/{WORD_SEQ_LEN} frames
+              <span className="font-mono text-[11px] text-indigo-200/60">
+                {isCameraActive
+                  ? handsVisible
+                    ? `${bufferSize}/${WORD_SEQ_LEN} frames`
+                    : 'Hands down'
+                  : 'Standby'}
               </span>
             )}
           </div>
 
-          <div className="mt-1.5 flex items-baseline justify-between gap-2">
+          <div className="mt-2 flex items-baseline justify-between gap-2">
             <div
-              className={`truncate text-2xl sm:text-3xl font-extrabold tracking-tight ${
+              className={`truncate text-3xl font-extrabold tracking-tight ${
                 prediction
                   ? passesGate
                     ? 'text-emerald-300'
                     : 'text-white'
-                  : 'text-slate-600'
+                  : 'text-indigo-200/35'
               }`}
             >
               {prediction ? prediction.word : 'Ready'}
@@ -174,147 +212,137 @@ export function WordPredictionPanel({
             </div>
           </div>
 
-          {/* Confidence Bar with Gate Marker */}
-          <div className="relative mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+          {/* Vibrant Gradient Meter */}
+          <div className="relative mt-3 h-2.5 w-full overflow-hidden rounded-full bg-indigo-950/90">
             <div
               className={`h-full rounded-full transition-all duration-150 ${
                 passesGate
-                  ? 'bg-gradient-to-r from-emerald-400 to-cyan-400'
-                  : 'bg-gradient-to-r from-slate-500 to-cyan-500/70'
+                  ? 'bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400'
+                  : 'bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400'
               }`}
               style={{ width: `${topPct}%` }}
             />
             <div
-              title={`Confidence Gate: ${thresholdPct}%`}
+              title={`Threshold: ${thresholdPct}%`}
               className="pointer-events-none absolute inset-y-0 w-0.5 bg-amber-300 shadow-[0_0_6px_#fcd34d]"
               style={{ left: `${thresholdPct}%` }}
             />
           </div>
 
-          {/* Thin buffer bar + hands state */}
-          <div className="mt-2.5 flex items-center justify-between text-[11px]">
-            <span
-              className={
-                !isCameraActive
-                  ? 'text-slate-500'
-                  : handsVisible
-                    ? 'font-medium text-emerald-300'
-                    : 'text-slate-500'
-              }
-            >
-              {!isCameraActive
-                ? 'Start camera or test sentences below'
-                : handsVisible
-                  ? `Buffer ${bufferPct}% · streaming`
-                  : 'Hands down'}
-            </span>
-            {autoTranslateRemainingMs !== null && (
-              <span className="inline-flex items-center gap-1 font-mono font-bold text-amber-300 animate-pulse">
-                <Clock className="h-3 w-3" />
-                {(autoTranslateRemainingMs / 1000).toFixed(1)}s
-              </span>
-            )}
-          </div>
-
           {/* Top 3 Candidates */}
           {prediction && prediction.top_k.length > 0 && (
-            <div className="mt-3.5 space-y-1.5 border-t border-slate-800/80 pt-3">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Top 3 (click any to add)
-              </div>
-              {prediction.top_k.slice(0, 3).map((item, idx) => {
-                const pct = Math.round(item.confidence * 100);
-                return (
-                  <button
-                    key={`${item.word}-${idx}`}
-                    type="button"
-                    onClick={() => onManualAddGloss(item.word)}
-                    className="group flex w-full items-center gap-2 rounded-lg bg-slate-900/80 px-2.5 py-1.5 text-left transition hover:bg-slate-800 cursor-pointer"
-                  >
-                    <span className="font-mono text-[10px] font-bold text-slate-500 w-4">
-                      #{idx + 1}
-                    </span>
-                    <span className="flex-1 truncate text-xs font-bold text-slate-200 group-hover:text-cyan-200">
-                      {item.word}
-                    </span>
-                    <span className="font-mono text-[11px] font-semibold text-slate-400">
-                      {pct}%
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="mt-3.5 space-y-1.5 border-t border-indigo-400/15 pt-3">
+              {prediction.top_k.slice(0, 3).map((item, idx) => (
+                <button
+                  key={`${item.word}-${idx}`}
+                  type="button"
+                  onClick={() => onManualAddGloss(item.word)}
+                  className="group flex w-full items-center gap-2 rounded-xl bg-white/[0.04] px-3 py-1.5 text-left transition hover:bg-violet-500/20 cursor-pointer"
+                >
+                  <span className="w-5 font-mono text-[11px] font-bold text-indigo-300/60">
+                    #{idx + 1}
+                  </span>
+                  <span className="flex-1 truncate text-xs font-bold text-white group-hover:text-cyan-200">
+                    {item.word}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-cyan-300/80">
+                    {Math.round(item.confidence * 100)}%
+                  </span>
+                </button>
+              ))}
             </div>
           )}
         </div>
 
-        {/* Confidence Gate Slider */}
-        <div className="rounded-2xl border border-slate-800/80 bg-slate-950/60 px-3.5 py-2.5">
-          <label className="flex items-center justify-between text-xs font-semibold text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-amber-400" />
-              Confidence Gate
-            </span>
-            <span className="font-mono font-bold text-amber-300">
-              {thresholdPct}%
-            </span>
-          </label>
-          <input
-            type="range"
-            min={0.25}
-            max={0.9}
-            step={0.05}
-            value={confidenceThreshold}
-            onChange={(e) =>
-              onConfidenceThresholdChange(parseFloat(e.target.value))
-            }
-            aria-label="Word confidence threshold"
-            className="mt-1.5 w-full accent-amber-400 cursor-pointer"
-          />
+        {/* Colorful Quick Try Sentences */}
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-200/75">
+            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            Try a Sample Sentence
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {DEMO_SEQUENCES.map((demo) => (
+              <button
+                key={demo.label}
+                type="button"
+                onClick={() => onLoadDemoGlosses(demo.words)}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${demo.chipClass}`}
+              >
+                <span aria-hidden="true">{demo.emoji}</span>
+                <span>{demo.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Test Sentences & Manual Word Input */}
-      <div className="space-y-2.5 border-t border-slate-800/80 pt-3.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
-            <Sparkles className="h-3 w-3 text-cyan-400" />
-            Try Sentence:
+      {/* Collapsible Advanced Drawer (keeps UI clean by default!) */}
+      <div className="border-t border-indigo-400/15 pt-3">
+        <button
+          type="button"
+          onClick={() => setShowAdvanced((prev) => !prev)}
+          aria-expanded={showAdvanced}
+          className="flex w-full items-center justify-between rounded-xl px-2 py-1.5 text-xs font-semibold text-indigo-200/75 transition hover:bg-white/5 hover:text-white cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-pink-300" />
+            Manual Word &amp; Sensitivity ({thresholdPct}%)
           </span>
-          {DEMO_SEQUENCES.map((demo) => (
-            <button
-              key={demo.label}
-              type="button"
-              onClick={() => onLoadDemoGlosses(demo.words)}
-              className="rounded-full border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200 cursor-pointer"
-            >
-              {demo.label}
-            </button>
-          ))}
-        </div>
+          {showAdvanced ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </button>
 
-        <form onSubmit={handleManualSubmit} className="flex items-center gap-2">
-          <input
-            type="text"
-            list="isl-word-vocabulary"
-            value={manualWord}
-            onChange={(e) => setManualWord(e.target.value)}
-            placeholder="Add any word manually..."
-            className="min-w-0 flex-1 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs sm:text-sm font-medium text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
-          />
-          <datalist id="isl-word-vocabulary">
-            {vocabulary.map((w) => (
-              <option key={w} value={w} />
-            ))}
-          </datalist>
-          <button
-            type="submit"
-            disabled={!manualWord.trim()}
-            className="inline-flex items-center gap-1 rounded-xl bg-slate-800 px-3 py-2 text-xs font-bold text-cyan-200 border border-slate-700 transition hover:border-cyan-400/60 hover:bg-slate-700 disabled:opacity-35 cursor-pointer"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add
-          </button>
-        </form>
+        {showAdvanced && (
+          <div className="mt-2.5 space-y-3 rounded-2xl border border-indigo-300/15 bg-[#0a0f24]/80 p-3">
+            <label className="block text-xs font-semibold text-slate-200">
+              <div className="flex items-center justify-between">
+                <span>Confidence Threshold</span>
+                <span className="font-mono font-bold text-amber-300">
+                  {thresholdPct}%
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0.25}
+                max={0.9}
+                step={0.05}
+                value={confidenceThreshold}
+                onChange={(e) =>
+                  onConfidenceThresholdChange(parseFloat(e.target.value))
+                }
+                aria-label="Word confidence threshold"
+                className="mt-1.5 w-full accent-pink-400 cursor-pointer"
+              />
+            </label>
+
+            <form onSubmit={handleManualSubmit} className="flex items-center gap-2">
+              <input
+                type="text"
+                list="isl-word-vocabulary"
+                value={manualWord}
+                onChange={(e) => setManualWord(e.target.value)}
+                placeholder="Type any word..."
+                className="min-w-0 flex-1 rounded-xl border border-indigo-400/25 bg-[#0e1530] px-3 py-2 text-xs font-medium text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+              />
+              <datalist id="isl-word-vocabulary">
+                {vocabulary.map((w) => (
+                  <option key={w} value={w} />
+                ))}
+              </datalist>
+              <button
+                type="submit"
+                disabled={!manualWord.trim()}
+                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-500 px-3 py-2 text-xs font-bold text-white transition hover:brightness-110 disabled:opacity-35 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Add
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </aside>
   );

@@ -390,12 +390,12 @@ export function TeachPanel({
   return (
     <section
       aria-label="Personal Sign Training Studio"
-      className="flex h-full flex-col rounded-3xl border border-slate-800/80 bg-slate-900/75 p-5 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+      className="studio-card flex h-full flex-col rounded-3xl p-5"
     >
       {/* Header + Sub-mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-400/15 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-fuchsia-400/35 bg-fuchsia-500/15 text-fuchsia-300">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white shadow-md shadow-pink-500/30">
             {subMode === 'bigru' ? (
               <Brain className="h-5 w-5" />
             ) : (
@@ -406,36 +406,36 @@ export function TeachPanel({
             <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
               Teach Your Own Signs
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-indigo-200/75">
               {subMode === 'bigru'
-                ? 'Record 5–10 clips/word & train your personal BiGRU model'
-                : 'Instant 2s static custom pose trainer (Quick Signs mode)'}
+                ? 'Record or upload clips to train your personal model'
+                : 'Instant 2s static pose trainer for Quick Signs'}
             </p>
           </div>
         </div>
 
-        <div className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-0.5 text-xs">
+        <div className="inline-flex gap-1 rounded-xl border border-indigo-300/15 bg-[#0a0f24]/90 p-1 text-xs">
           <button
             type="button"
             onClick={() => setSubMode('bigru')}
             className={`rounded-lg px-2.5 py-1 font-bold transition cursor-pointer ${
               subMode === 'bigru'
-                ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
-            Word BiGRU
+            Word Model
           </button>
           <button
             type="button"
             onClick={() => setSubMode('knn')}
             className={`rounded-lg px-2.5 py-1 font-bold transition cursor-pointer ${
               subMode === 'knn'
-                ? 'bg-fuchsia-500/20 text-fuchsia-200 ring-1 ring-fuchsia-400/40'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
-            Static KNN
+            Quick Pose
           </button>
         </div>
       </div>

@@ -36,16 +36,16 @@ export function ReverseModePanel({
   return (
     <section
       aria-label="Two-Way Voice to Live Captions"
-      className="mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-900/75 shadow-2xl shadow-black/50 backdrop-blur-2xl min-h-[480px]"
+      className="studio-card mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-hidden rounded-3xl min-h-[480px]"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 bg-slate-950/40 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-400/15 bg-[#0a0f24]/60 px-6 py-4">
         <div className="flex items-center gap-3.5">
           <div
-            className={`flex h-11 w-11 items-center justify-center rounded-2xl border transition-all ${
+            className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all ${
               isListening
-                ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300 shadow-lg shadow-emerald-500/20'
-                : 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300'
+                ? 'bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/30'
+                : 'bg-gradient-to-br from-violet-500 to-indigo-500 text-white shadow-md shadow-violet-500/30'
             }`}
           >
             <ArrowRightLeft className="h-5 w-5" />
@@ -53,35 +53,34 @@ export function ReverseModePanel({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-extrabold tracking-tight text-white">
-                Two-Way Conversation Bridge
+                Two-Way Voice Captions
               </h2>
               {isListening && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
                   Listening
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-400">
-              For the hearing speaker: speak into the mic so the deaf user can read huge live captions on screen.
+            <p className="text-xs text-indigo-200/75">
+              Speak into the mic to show huge live captions for the deaf user.
             </p>
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/90 px-3.5 py-2 text-xs font-semibold text-slate-200">
-          <Globe className="h-3.5 w-3.5 text-cyan-400" />
-          <span className="text-slate-400">Spoken Language:</span>
+        <label className="inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-violet-500/15 px-3.5 py-2 text-xs font-semibold text-violet-100">
+          <Globe className="h-3.5 w-3.5 text-violet-300" />
           <select
             value={sttLocale}
             onChange={(e) => onSttLocaleChange(e.target.value)}
             aria-label="Speech recognition language"
-            className="bg-transparent font-bold text-cyan-200 focus:outline-none cursor-pointer"
+            className="bg-transparent font-bold text-white focus:outline-none cursor-pointer"
           >
             {LANGUAGE_OPTIONS.map((opt) => (
               <option
                 key={opt.speechLocale}
                 value={opt.speechLocale}
-                className="bg-slate-900 text-slate-100"
+                className="bg-[#101633] text-slate-100"
               >
                 {opt.name} ({opt.nativeName})
               </option>
@@ -159,15 +158,15 @@ export function ReverseModePanel({
       )}
 
       {/* Clean Footer Bar */}
-      <div className="flex items-center justify-between gap-3 border-t border-slate-800/80 bg-slate-950/60 px-6 py-4">
+      <div className="flex items-center justify-between gap-3 border-t border-indigo-400/15 bg-[#0a0f24]/70 px-6 py-4">
         <button
           type="button"
           onClick={onToggleListening}
           disabled={!sttSupported}
           className={`flex-1 sm:flex-none sm:min-w-[260px] inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold transition disabled:opacity-45 cursor-pointer ${
             isListening
-              ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/25 hover:bg-rose-400'
-              : 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110'
+              ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/30 hover:brightness-110'
+              : 'bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 text-slate-950 shadow-lg shadow-violet-500/25 hover:brightness-110'
           }`}
         >
           {isListening ? (

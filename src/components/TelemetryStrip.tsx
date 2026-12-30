@@ -41,13 +41,13 @@ export function TelemetryStrip({
   const isBackendConnecting = backendHealth.status === 'connecting';
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/75 bg-slate-900/65 px-4 py-2.5 backdrop-blur-xl">
-      {/* Left: Prominent Engine Switcher */}
+    <div className="studio-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+      {/* Left: Vibrant Mode Toggle + Clean Status Pill */}
       <div className="flex flex-wrap items-center gap-3">
         <div
           role="group"
           aria-label="Recognition engine"
-          className="inline-flex items-center rounded-xl border border-slate-800 bg-slate-950/90 p-1 text-xs"
+          className="inline-flex items-center gap-1 rounded-xl border border-indigo-300/15 bg-[#0a0f24]/90 p-1 text-xs"
         >
           <button
             type="button"
@@ -55,13 +55,13 @@ export function TelemetryStrip({
             aria-pressed={recognitionMode === 'isl-words'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition cursor-pointer ${
               recognitionMode === 'isl-words'
-                ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm shadow-violet-500/30'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <Brain className="h-3.5 w-3.5" />
             <span>
-              ISL BiGRU {backendHealth.numClasses > 0 ? `(${backendHealth.numClasses})` : ''}
+              ISL Words {backendHealth.numClasses > 0 ? `(${backendHealth.numClasses})` : ''}
             </span>
           </button>
           <button
@@ -70,8 +70,8 @@ export function TelemetryStrip({
             aria-pressed={recognitionMode === 'quick-signs'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition cursor-pointer ${
               recognitionMode === 'quick-signs'
-                ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950 shadow-sm shadow-amber-500/30'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             <Hand className="h-3.5 w-3.5" />
@@ -79,49 +79,46 @@ export function TelemetryStrip({
           </button>
         </div>
 
-        {/* Subtle Backend Status Indicator */}
         <div
           title={
             isBackendOnline
-              ? `FastAPI BiGRU ready (${backendHealth.numClasses} ISL words)`
+              ? `ML server ready (${backendHealth.numClasses} ISL words)`
               : isBackendConnecting
-                ? 'Connecting to FastAPI ML server...'
-                : 'FastAPI backend offline — local Quick Signs active'
+                ? 'Connecting to ML server...'
+                : 'ML server offline — Quick Signs active'
           }
-          className="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-slate-400"
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
+            isBackendOnline
+              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+              : isBackendConnecting
+                ? 'border-sky-400/35 bg-sky-500/15 text-sky-200'
+                : 'border-amber-400/30 bg-amber-500/10 text-amber-200'
+          }`}
         >
           <span
             className={`h-2 w-2 rounded-full ${
               isBackendOnline
                 ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
                 : isBackendConnecting
-                  ? 'bg-cyan-400 animate-pulse'
-                  : 'bg-slate-600'
+                  ? 'bg-sky-400 animate-pulse'
+                  : 'bg-amber-400'
             }`}
           />
-          <span
-            className={
-              isBackendOnline
-                ? 'text-emerald-300'
-                : isBackendConnecting
-                  ? 'text-cyan-300'
-                  : 'text-slate-500'
-            }
-          >
+          <span>
             {isBackendOnline
-              ? 'ML Server Connected'
+              ? 'AI Connected'
               : isBackendConnecting
                 ? 'Connecting...'
-                : 'Local Fallback'}
+                : 'Offline Mode'}
           </span>
         </div>
       </div>
 
-      {/* Right: Compact Live Telemetry & Output Language */}
+      {/* Right: Live Cues (only while camera runs) + Language Selector */}
       <div className="flex flex-wrap items-center gap-2.5 text-xs">
         {isCameraActive && (
           <>
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950/75 px-2.5 py-1 font-mono text-slate-300 border border-slate-800/80">
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1.5 font-mono text-cyan-100">
               <Activity
                 className={`h-3.5 w-3.5 ${
                   fps >= 20 ? 'text-emerald-400' : 'text-amber-400'
@@ -135,10 +132,10 @@ export function TelemetryStrip({
 
             {faceCue.expression !== 'neutral' && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-semibold ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 font-bold ${
                   faceCue.expression === 'question'
-                    ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-                    : 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+                    ? 'border-amber-400/45 bg-amber-500/15 text-amber-200'
+                    : 'border-rose-400/45 bg-rose-500/15 text-rose-200'
                 }`}
               >
                 <ScanFace className="h-3.5 w-3.5" />
@@ -147,15 +144,15 @@ export function TelemetryStrip({
             )}
 
             {lighting !== 'good' && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-950/60 px-2.5 py-1 font-semibold text-amber-200">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 px-2.5 py-1.5 font-bold text-amber-100">
                 {lighting === 'low-light' ? (
                   <>
-                    <SunDim className="h-3.5 w-3.5 text-amber-400" />
+                    <SunDim className="h-3.5 w-3.5 text-amber-300" />
                     Low Light
                   </>
                 ) : (
                   <>
-                    <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+                    <AlertTriangle className="h-3.5 w-3.5 text-amber-300" />
                     Low Contrast
                   </>
                 )}
@@ -170,20 +167,20 @@ export function TelemetryStrip({
               ? 'Using phonetic fallback voice for this language'
               : 'Select spoken & caption language'
           }
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-1.5 text-xs font-semibold text-slate-200"
+          className="inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-violet-500/15 px-3 py-1.5 text-xs font-semibold text-violet-100"
         >
-          <Globe className="h-3.5 w-3.5 text-cyan-400" />
+          <Globe className="h-3.5 w-3.5 text-violet-300" />
           <select
             value={language}
             onChange={(e) => onLanguageChange(e.target.value as OutputLanguage)}
             aria-label="Output language"
-            className="bg-transparent font-bold text-cyan-200 focus:outline-none cursor-pointer"
+            className="bg-transparent font-bold text-white focus:outline-none cursor-pointer"
           >
             {LANGUAGE_OPTIONS.map((opt) => (
               <option
                 key={opt.code}
                 value={opt.code}
-                className="bg-slate-900 text-slate-100"
+                className="bg-[#101633] text-slate-100"
               >
                 {opt.name} ({opt.nativeName})
               </option>

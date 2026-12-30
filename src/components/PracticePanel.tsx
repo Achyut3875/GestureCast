@@ -194,7 +194,7 @@ export function PracticePanel({
   return (
     <section
       aria-label="Interactive Practice Mode"
-      className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/85 p-5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+      className="studio-card relative flex h-full flex-col overflow-hidden rounded-3xl p-5"
     >
       {/* Celebratory Confetti Overlay Canvas */}
       <canvas
@@ -203,17 +203,17 @@ export function PracticePanel({
       />
 
       {/* Header + Mastery Streak */}
-      <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex items-center justify-between gap-3 border-b border-indigo-400/15 pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/15 text-emerald-300">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-md shadow-amber-500/30">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-white">
-              Interactive Practice Mirror
+              Practice Mirror
             </h2>
-            <p className="text-xs text-slate-400">
-              Hit 90%+ match for instant feedback &amp; mastery badge
+            <p className="text-xs text-indigo-200/75">
+              Reach 90%+ accuracy to unlock each sign
             </p>
           </div>
         </div>
@@ -362,11 +362,11 @@ export function PracticePanel({
       </div>
 
       {/* Next Challenge Button */}
-      <div className="mt-4 pt-3 border-t border-slate-800">
+      <div className="mt-4 pt-3 border-t border-indigo-400/15">
         <button
           type="button"
           onClick={handleNextSign}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-300 via-orange-400 to-pink-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:brightness-110 cursor-pointer"
         >
           <span>Next Sign Challenge</span>
           <ArrowRight className="h-4 w-4" />
