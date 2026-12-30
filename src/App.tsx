@@ -609,23 +609,23 @@ export default function App() {
       {/* Vibrant Multi-Hue Aurora Background */}
       <div className="bg-aurora pointer-events-none fixed inset-0" />
 
-      {/* Clean Minimal Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-indigo-400/15 bg-[#090e22]/80 backdrop-blur-2xl">
-        <div className="mx-auto flex w-full max-w-[1460px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Clean Minimal Top Bar (compact single-row on mobile!) */}
+      <header className="safe-pt sticky top-0 z-30 border-b border-indigo-400/15 bg-[#090e22]/85 backdrop-blur-2xl">
+        <div className="mx-auto flex w-full max-w-[1460px] items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-6 sm:py-3">
           {/* Brand Wordmark */}
-          <div className="flex items-center gap-3">
-            <div className="bg-brand-gradient flex h-10 w-10 items-center justify-center rounded-2xl text-slate-950 shadow-lg shadow-indigo-500/30">
-              <Hand className="h-5 w-5 stroke-[2.6]" />
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="bg-brand-gradient flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-2xl text-slate-950 shadow-lg shadow-indigo-500/30">
+              <Hand className="h-4.5 w-4.5 sm:h-5 sm:w-5 stroke-[2.6]" />
             </div>
-            <div className="flex items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+            <div className="flex items-center gap-2 min-w-0">
+              <h1 className="truncate text-lg sm:text-2xl font-extrabold tracking-tight text-white">
                 Gesture
                 <span className="bg-gradient-to-r from-cyan-300 via-violet-300 to-pink-300 bg-clip-text text-transparent">
                   Cast
                 </span>
               </h1>
               <span
-                className={`h-2.5 w-2.5 rounded-full ${
+                className={`h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0 rounded-full ${
                   trackingStatus === 'tracking'
                     ? 'bg-emerald-400 shadow-[0_0_10px_#34d399]'
                     : isLive
@@ -636,10 +636,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* Colorful 4-Tab Pill Navigation */}
+          {/* Desktop & Tablet 6-Tab Pill Navigation */}
           <nav
             aria-label="Studio modes"
-            className="flex items-center gap-1 rounded-2xl border border-indigo-300/15 bg-[#101633]/85 p-1 shadow-inner"
+            className="hidden md:flex items-center gap-1 rounded-2xl border border-indigo-300/15 bg-[#101633]/85 p-1 shadow-inner"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -651,13 +651,13 @@ export default function App() {
                   title={tab.hint}
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={isSelected ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs lg:text-sm font-bold transition cursor-pointer ${
                     isSelected
                       ? tab.activeClass
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                  <Icon className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
                   <span>{tab.label}</span>
                   {tab.id === 'teach' && customSigns.length > 0 && (
                     <span
@@ -675,33 +675,49 @@ export default function App() {
             })}
           </nav>
 
-          {/* Clean Single Camera Toggle */}
-          <button
-            type="button"
-            onClick={() => setIsCameraActive((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-              isCameraActive
-                ? 'border border-rose-400/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25'
-                : 'bg-cta-gradient text-slate-950 shadow-md shadow-cyan-500/25 hover:brightness-110'
-            }`}
-          >
-            {isCameraActive ? (
-              <>
-                <CameraOff className="h-4 w-4" />
-                <span>Stop Camera</span>
-              </>
-            ) : (
-              <>
-                <Camera className="h-4 w-4" />
-                <span>Start Camera</span>
-              </>
+          {/* Right: Mobile quick SOS + Camera Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            {activeTab !== 'emergency' && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('emergency')}
+                aria-label="Emergency SOS"
+                className="md:hidden inline-flex h-9 items-center gap-1 rounded-xl border border-rose-400/60 bg-gradient-to-r from-rose-600 to-red-600 px-2.5 text-xs font-extrabold text-white shadow-md shadow-rose-600/30 cursor-pointer"
+              >
+                <AlertOctagon className="h-3.5 w-3.5" />
+                <span>SOS</span>
+              </button>
             )}
-          </button>
+
+            <button
+              type="button"
+              onClick={() => setIsCameraActive((prev) => !prev)}
+              className={`inline-flex h-9 sm:h-auto items-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                isCameraActive
+                  ? 'border border-rose-400/40 bg-rose-500/15 text-rose-100 hover:bg-rose-500/25'
+                  : 'bg-cta-gradient text-slate-950 shadow-md shadow-cyan-500/25 hover:brightness-110'
+              }`}
+            >
+              {isCameraActive ? (
+                <>
+                  <CameraOff className="h-4 w-4" />
+                  <span className="hidden xs:inline sm:inline">Stop</span>
+                  <span className="hidden sm:inline">Camera</span>
+                </>
+              ) : (
+                <>
+                  <Camera className="h-4 w-4" />
+                  <span>Start</span>
+                  <span className="hidden sm:inline">Camera</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1460px] flex-1 flex-col gap-4 px-4 py-4 sm:px-6">
+      {/* Main Content (extra bottom padding on mobile for sticky bottom tab bar) */}
+      <main className="relative z-10 mx-auto flex w-full max-w-[1460px] flex-1 flex-col gap-3.5 sm:gap-4 px-3 py-3 sm:px-6 sm:py-4 pb-24 md:pb-6">
         {activeTab === 'translate' && (
           <TelemetryStrip
             isCameraActive={isCameraActive}
@@ -913,6 +929,43 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Sticky Thumb-Friendly Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="safe-pb fixed inset-x-0 bottom-0 z-40 border-t border-indigo-400/20 bg-[#090e22]/95 px-1.5 pt-1.5 backdrop-blur-2xl md:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-6 gap-1">
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isSelected = activeTab === tab.id;
+            const shortLabel =
+              tab.id === 'emergency'
+                ? 'SOS'
+                : tab.id === 'twoway'
+                  ? 'Voice'
+                  : tab.label;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                aria-current={isSelected ? 'page' : undefined}
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition cursor-pointer ${
+                  isSelected
+                    ? tab.activeClass
+                    : tab.id === 'emergency'
+                      ? 'text-rose-300 hover:bg-rose-500/15'
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                <span className="leading-none">{shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

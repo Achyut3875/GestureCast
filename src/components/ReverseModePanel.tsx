@@ -36,10 +36,10 @@ export function ReverseModePanel({
   return (
     <section
       aria-label="Two-Way Voice to Live Captions"
-      className="studio-card mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-hidden rounded-3xl min-h-[480px]"
+      className="studio-card mx-auto flex w-full max-w-5xl flex-1 flex-col overflow-hidden rounded-2xl sm:rounded-3xl min-h-[380px] sm:min-h-[480px]"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-400/15 bg-[#0a0f24]/60 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-400/15 bg-[#0a0f24]/60 px-4 py-3.5 sm:px-6 sm:py-4">
         <div className="flex items-center gap-3.5">
           <div
             className={`flex h-11 w-11 items-center justify-center rounded-2xl transition-all ${
@@ -92,7 +92,7 @@ export function ReverseModePanel({
       {/* Giant High-Contrast Live Captions Stage */}
       <div
         aria-live="polite"
-        className="relative flex flex-1 flex-col justify-end space-y-4 overflow-y-auto bg-[radial-gradient(ellipse_at_bottom,_rgba(34,211,238,0.06),_rgba(2,6,23,0.92)_65%)] p-8 sm:p-10"
+        className="relative flex flex-1 flex-col justify-end space-y-4 overflow-y-auto bg-[radial-gradient(ellipse_at_bottom,_rgba(34,211,238,0.06),_rgba(2,6,23,0.92)_65%)] p-5 sm:p-10"
       >
         {!sttSupported ? (
           <div className="my-auto flex flex-col items-center px-4 text-center">
@@ -158,12 +158,12 @@ export function ReverseModePanel({
       )}
 
       {/* Clean Footer Bar */}
-      <div className="flex items-center justify-between gap-3 border-t border-indigo-400/15 bg-[#0a0f24]/70 px-6 py-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 border-t border-indigo-400/15 bg-[#0a0f24]/70 px-4 py-3.5 sm:px-6 sm:py-4">
         <button
           type="button"
           onClick={onToggleListening}
           disabled={!sttSupported}
-          className={`flex-1 sm:flex-none sm:min-w-[260px] inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold transition disabled:opacity-45 cursor-pointer ${
+          className={`w-full sm:w-auto sm:min-w-[260px] inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold transition disabled:opacity-45 cursor-pointer ${
             isListening
               ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/30 hover:brightness-110'
               : 'bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 text-slate-950 shadow-lg shadow-violet-500/25 hover:brightness-110'
@@ -186,7 +186,7 @@ export function ReverseModePanel({
           type="button"
           onClick={onClearCaptions}
           disabled={!hasContent}
-          className="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3.5 text-sm font-semibold text-slate-300 transition hover:border-rose-500/50 hover:text-rose-200 disabled:opacity-35 cursor-pointer"
+          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-rose-500/50 hover:text-rose-200 disabled:opacity-35 cursor-pointer"
         >
           <Trash2 className="h-4 w-4" />
           Clear Captions

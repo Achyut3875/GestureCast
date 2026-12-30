@@ -390,7 +390,7 @@ export function TeachPanel({
   return (
     <section
       aria-label="Personal Sign Training Studio"
-      className="studio-card flex h-full flex-col rounded-3xl p-5"
+      className="studio-card flex h-full flex-col rounded-2xl sm:rounded-3xl p-4 sm:p-5"
     >
       {/* Header + Sub-mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-400/15 pb-4">
@@ -480,7 +480,7 @@ export function TeachPanel({
                 onChange={(e) => setWordName(e.target.value)}
                 disabled={recPhase !== 'idle' || isTraining}
                 placeholder="e.g., hello, hospital, peace..."
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-bold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none disabled:opacity-60"
+                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm font-bold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none disabled:opacity-60"
               />
 
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -561,7 +561,7 @@ export function TeachPanel({
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => void recordBurst(1)}
@@ -646,7 +646,7 @@ export function TeachPanel({
                           isUploadingVideos ||
                           !backendReachable
                         }
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-40 cursor-pointer"
+                        className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-2 sm:py-1.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-40 cursor-pointer"
                       >
                         {isUploadingVideos ? (
                           <>
@@ -815,7 +815,7 @@ export function TeachPanel({
                 onChange={(e) => setKnnPhrase(e.target.value)}
                 disabled={isCapturingKnn}
                 placeholder='e.g., "Welcome Judges"'
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-bold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-base sm:text-sm font-bold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {QUICK_KNN_PHRASES.map((p) => (

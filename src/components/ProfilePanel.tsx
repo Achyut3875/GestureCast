@@ -155,7 +155,7 @@ export function ProfilePanel({
       {/* Left: Preferences & Communication Note */}
       <form
         onSubmit={handleSaveForm}
-        className="studio-card flex flex-col justify-between gap-5 rounded-3xl p-6 lg:col-span-6"
+        className="studio-card flex flex-col justify-between gap-5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:col-span-6"
       >
         <div className="space-y-5">
           <div className="flex items-center justify-between gap-3 border-b border-indigo-400/15 pb-4">
@@ -195,7 +195,7 @@ export function ProfilePanel({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g., Achyut"
-              className="mt-1.5 w-full rounded-2xl border border-indigo-300/20 bg-[#0a0f24]/90 px-4 py-3 text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-indigo-300/20 bg-[#0a0f24]/90 px-4 py-3 text-base sm:text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
           </div>
 
@@ -249,7 +249,7 @@ export function ProfilePanel({
               value={communicationNote}
               onChange={(e) => setCommunicationNote(e.target.value)}
               placeholder={DEFAULT_COMMUNICATION_NOTE}
-              className="mt-1.5 w-full resize-none rounded-2xl border border-indigo-300/20 bg-[#0a0f24]/90 px-4 py-3 text-sm font-medium text-white placeholder:text-slate-500 focus:border-pink-400 focus:outline-none"
+              className="mt-1.5 w-full resize-none rounded-2xl border border-indigo-300/20 bg-[#0a0f24]/90 px-4 py-3 text-base sm:text-sm font-medium text-white placeholder:text-slate-500 focus:border-pink-400 focus:outline-none"
             />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {NOTE_PRESETS.map((preset) => (
@@ -308,7 +308,7 @@ export function ProfilePanel({
       {/* Right: Emergency Contacts Manager + Live Preview */}
       <div className="flex flex-col gap-5 lg:col-span-6">
         {/* Contacts CRUD Card */}
-        <div className="studio-card flex flex-col gap-4 rounded-3xl p-6">
+        <div className="studio-card flex flex-col gap-4 rounded-2xl sm:rounded-3xl p-4 sm:p-6">
           <div className="flex items-center justify-between gap-2 border-b border-indigo-400/15 pb-3.5">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-orange-400 text-white shadow-md shadow-rose-500/25">
@@ -333,7 +333,7 @@ export function ProfilePanel({
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="Contact Name (e.g., Mom)"
                 aria-label="Contact name"
-                className="rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
               />
               <input
                 type="tel"
@@ -341,7 +341,7 @@ export function ProfilePanel({
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="Phone (e.g., +91 98765 43210)"
                 aria-label="Contact phone"
-                className="rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2.5 text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
               />
             </div>
 
@@ -352,7 +352,7 @@ export function ProfilePanel({
                 onChange={(e) => setContactRelation(e.target.value)}
                 placeholder="Relation (e.g., Mother, Friend)"
                 aria-label="Contact relation"
-                className="min-w-[160px] flex-1 rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="min-w-[160px] flex-1 rounded-xl border border-indigo-300/20 bg-[#0a0f24]/90 px-3.5 py-2 text-base sm:text-sm font-medium text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
               />
 
               <div className="flex items-center gap-1.5">

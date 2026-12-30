@@ -24,7 +24,23 @@
     background-color: #070b1a;
     color: #f8fafc;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
+  }
+}
+
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Vibrant multi-hue ambient backdrop */

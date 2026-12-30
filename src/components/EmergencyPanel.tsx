@@ -174,7 +174,7 @@ export function EmergencyPanel({
       className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5"
     >
       {/* Header Banner */}
-      <div className="studio-card flex flex-wrap items-center justify-between gap-4 rounded-3xl border !border-rose-400/35 px-6 py-4">
+      <div className="studio-card flex flex-wrap items-center justify-between gap-3 sm:gap-4 rounded-2xl sm:rounded-3xl border !border-rose-400/35 px-4 py-3.5 sm:px-6 sm:py-4">
         <div className="flex items-center gap-3.5">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-lg shadow-rose-500/35">
             <AlertOctagon className="h-6 w-6 stroke-[2.3]" />
@@ -215,21 +215,21 @@ export function EmergencyPanel({
               key={card.id}
               type="button"
               onClick={() => handleSelectCard(card)}
-              className={`studio-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 text-left transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] cursor-pointer ${card.borderClass}`}
+              className={`studio-card group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border-2 p-4 sm:p-6 text-left transition-all duration-150 hover:scale-[1.01] active:scale-[0.99] cursor-pointer ${card.borderClass}`}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
                 <div
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${card.gradientClass}`}
+                  className={`flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${card.gradientClass}`}
                 >
-                  <Icon className="h-7 w-7 stroke-[2.3]" />
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7 stroke-[2.3]" />
                 </div>
-                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
+                <span className="rounded-full border border-white/15 bg-white/10 px-2.5 sm:px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
                   {card.badge}
                 </span>
               </div>
 
-              <div className="mt-5">
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              <div className="mt-4 sm:mt-5">
+                <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
                   {localizedTitle}
                 </h3>
                 {language !== 'en' && (
@@ -329,19 +329,19 @@ export function EmergencyPanel({
       >
         {activeCard && (
           <div
-            className={`flex h-full w-full flex-col justify-between p-6 sm:p-10 ${activeCard.flashBgClass}`}
+            className={`safe-pt safe-pb flex min-h-full w-full flex-col justify-between overflow-y-auto p-5 sm:p-10 ${activeCard.flashBgClass}`}
           >
             {/* Top Bar */}
-            <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/35 px-4 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white">
-                <activeCard.icon className="h-5 w-5" />
+            <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white">
+                <activeCard.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>{activeCard.titles[language]}</span>
               </div>
 
               <button
                 type="button"
                 onClick={handleCloseFlashcard}
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-black/45 px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-white/20 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-white/30 bg-black/45 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-white/20 cursor-pointer"
               >
                 <X className="h-5 w-5" />
                 Close
@@ -350,18 +350,18 @@ export function EmergencyPanel({
 
             {/* Giant Readable Emergency Message */}
             <div className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center text-center py-6">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[1.12] drop-shadow-md">
+              <h2 className="text-3xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[1.12] drop-shadow-md">
                 {activeCard.messages[language]}
               </h2>
 
               {language !== 'en' && (
-                <p className="mt-4 max-w-3xl text-xl sm:text-2xl font-bold text-white/85">
+                <p className="mt-3 sm:mt-4 max-w-3xl text-lg sm:text-2xl font-bold text-white/85">
                   {activeCard.messages.en}
                 </p>
               )}
 
               {/* User Name & Communication Note Box */}
-              <div className="mt-8 w-full max-w-3xl rounded-3xl border-2 border-white/25 bg-black/45 px-6 py-5 text-left backdrop-blur-xl">
+              <div className="mt-6 sm:mt-8 w-full max-w-3xl rounded-2xl sm:rounded-3xl border-2 border-white/25 bg-black/45 px-5 py-4 sm:px-6 sm:py-5 text-left backdrop-blur-xl">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-widest text-amber-300">
                     From Signer

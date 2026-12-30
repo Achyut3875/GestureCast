@@ -1348,7 +1348,7 @@ export function WebcamStage({
 
   return (
     <div
-      className={`studio-card relative flex-1 min-h-[380px] w-full overflow-hidden rounded-3xl transition-colors ${
+      className={`studio-card relative flex-1 min-h-[300px] sm:min-h-[380px] aspect-[4/3] sm:aspect-auto w-full overflow-hidden rounded-2xl sm:rounded-3xl transition-colors ${
         status === 'tracking'
           ? '!border-cyan-400/55 shadow-cyan-500/20'
           : ''
@@ -1398,22 +1398,22 @@ export function WebcamStage({
       )}
 
       {isStreamReady && framingStatus && (
-        <div className="pointer-events-none absolute bottom-4 right-4 z-20">
+        <div className="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 max-w-[calc(100%-1.5rem)]">
           <div
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold tracking-wide backdrop-blur-md shadow-lg ${
+            className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold tracking-wide backdrop-blur-md shadow-lg ${
               framingStatus === 'ok'
                 ? 'border-[#22c55e]/55 bg-slate-950/80 text-[#22c55e]'
                 : 'border-[#f59e0b]/55 bg-slate-950/85 text-[#f59e0b]'
             }`}
           >
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`h-2 w-2 shrink-0 rounded-full ${
                 framingStatus === 'ok'
                   ? 'bg-[#22c55e] shadow-[0_0_8px_#22c55e]'
                   : 'bg-[#f59e0b] animate-pulse'
               }`}
             />
-            <span>
+            <span className="truncate">
               {framingStatus === 'ok'
                 ? 'Framing OK'
                 : 'Step back — keep shoulders visible'}
@@ -1424,9 +1424,9 @@ export function WebcamStage({
 
       {/* Hold-to-Confirm HUD (Quick Signs / Custom KNN) */}
       {isStreamReady && mode === 'translate' && hudDetection && (
-        <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
+        <div className="pointer-events-none absolute bottom-4 sm:bottom-5 left-1/2 z-20 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 flex justify-center">
           <div
-            className={`flex items-center gap-4 rounded-2xl border px-5 py-3 backdrop-blur-xl shadow-2xl transition-all duration-150 ${
+            className={`flex items-center gap-3 sm:gap-4 rounded-2xl border px-3.5 sm:px-5 py-2.5 sm:py-3 backdrop-blur-xl shadow-2xl transition-all duration-150 ${
               hudDetection.locked
                 ? 'border-emerald-400/60 bg-emerald-950/80 shadow-emerald-500/20'
                 : 'border-cyan-400/50 bg-slate-950/85 shadow-cyan-500/20'
@@ -1504,21 +1504,21 @@ export function WebcamStage({
 
       {/* Sleek Vibrant Hero Overlay when camera is standby */}
       {!isStreamReady && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.22),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(244,114,182,0.2),_transparent_55%),radial-gradient(ellipse_at_center,_rgba(129,140,248,0.16),_rgba(9,13,31,0.96)_70%)] p-8 text-center">
-          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-gradient text-slate-950 shadow-2xl shadow-indigo-500/35">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top_left,_rgba(56,189,248,0.22),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(244,114,182,0.2),_transparent_55%),radial-gradient(ellipse_at_center,_rgba(129,140,248,0.16),_rgba(9,13,31,0.96)_70%)] p-5 sm:p-8 text-center">
+          <div className="relative mb-4 sm:mb-6 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl sm:rounded-3xl bg-brand-gradient text-slate-950 shadow-2xl shadow-indigo-500/35">
             {status === 'loading-model' || status === 'starting-camera' ? (
-              <Loader2 className="h-9 w-9 animate-spin text-slate-950" />
+              <Loader2 className="h-8 w-8 sm:h-9 sm:w-9 animate-spin text-slate-950" />
             ) : status === 'error' ? (
-              <AlertCircle className="h-9 w-9 text-slate-950" />
+              <AlertCircle className="h-8 w-8 sm:h-9 sm:w-9 text-slate-950" />
             ) : (
               <>
-                <span className="animate-pulse-ring absolute inset-0 rounded-3xl border-2 border-cyan-300/70" />
-                <Hand className="h-9 w-9 stroke-[2.4]" />
+                <span className="animate-pulse-ring absolute inset-0 rounded-2xl sm:rounded-3xl border-2 border-cyan-300/70" />
+                <Hand className="h-8 w-8 sm:h-9 sm:w-9 stroke-[2.4]" />
               </>
             )}
           </div>
 
-          <h2 className="max-w-lg text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h2 className="max-w-lg text-xl sm:text-3xl font-extrabold tracking-tight text-white">
             {status === 'loading-model'
               ? 'Loading Vision AI...'
               : status === 'starting-camera'
@@ -1528,7 +1528,7 @@ export function WebcamStage({
                   : 'Sign Naturally. Speak Instantly.'}
           </h2>
 
-          <p className="mt-2.5 max-w-md text-sm text-indigo-100/75 leading-relaxed">
+          <p className="mt-2 max-w-md text-xs sm:text-sm text-indigo-100/75 leading-relaxed">
             {errorMessage
               ? errorMessage
               : status === 'loading-model'
@@ -1543,7 +1543,7 @@ export function WebcamStage({
               else onCameraActiveChange(true);
             }}
             disabled={status === 'loading-model' || status === 'starting-camera'}
-            className="bg-cta-gradient mt-6 inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-base font-extrabold text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+            className="bg-cta-gradient mt-4 sm:mt-6 inline-flex items-center gap-2.5 rounded-2xl px-7 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-extrabold text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
           >
             {status === 'loading-model' || status === 'starting-camera' ? (
               <>
@@ -1558,7 +1558,7 @@ export function WebcamStage({
             )}
           </button>
 
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-4 py-1.5 text-xs font-medium text-indigo-100/80">
+          <div className="mt-4 hidden sm:inline-flex items-center gap-2 rounded-full border border-indigo-300/20 bg-white/5 px-4 py-1.5 text-xs font-medium text-indigo-100/80">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
             <span>100% Live Browser Tracking · Voice in 3 Languages</span>
           </div>

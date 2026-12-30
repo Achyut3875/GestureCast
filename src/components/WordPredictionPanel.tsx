@@ -105,7 +105,7 @@ export function WordPredictionPanel({
   return (
     <aside
       aria-label="Live ISL Word Prediction"
-      className="studio-card flex h-full flex-col justify-between gap-4 rounded-3xl p-5"
+      className="studio-card flex h-full flex-col justify-between gap-4 rounded-2xl sm:rounded-3xl p-4 sm:p-5"
     >
       <div className="space-y-4">
         {/* Simple Vibrant Header */}
@@ -325,7 +325,7 @@ export function WordPredictionPanel({
                 value={manualWord}
                 onChange={(e) => setManualWord(e.target.value)}
                 placeholder="Type any word..."
-                className="min-w-0 flex-1 rounded-xl border border-indigo-400/25 bg-[#0e1530] px-3 py-2 text-xs font-medium text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-indigo-400/25 bg-[#0e1530] px-3 py-2 text-base sm:text-xs font-medium text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
               <datalist id="isl-word-vocabulary">
                 {vocabulary.map((w) => (

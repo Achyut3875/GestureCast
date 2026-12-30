@@ -97,7 +97,7 @@ export function TranscriptBar({
   return (
     <section
       aria-label="Live Sentence Output"
-      className={`studio-card w-full rounded-3xl p-5 transition-colors ${
+      className={`studio-card w-full rounded-2xl sm:rounded-3xl p-4 sm:p-5 transition-colors ${
         translatedSentence ? '!border-cyan-400/45' : ''
       }`}
     >
@@ -248,12 +248,12 @@ export function TranscriptBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onTranslateAndSpeak}
             disabled={tokens.length === 0 || isTranslating}
-            className="bg-cta-gradient inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="bg-cta-gradient col-span-2 sm:col-span-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             {isTranslating ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -267,7 +267,7 @@ export function TranscriptBar({
             type="button"
             onClick={handleCopy}
             disabled={!copyText}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-indigo-400/25 bg-indigo-500/15 px-4 py-3 text-sm font-bold text-indigo-100 transition hover:bg-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-indigo-400/25 bg-indigo-500/15 px-4 py-3 text-sm font-bold text-indigo-100 transition hover:bg-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
           >
             {copied ? (
               <>
@@ -286,7 +286,7 @@ export function TranscriptBar({
             type="button"
             onClick={onClear}
             disabled={tokens.length === 0 && !translatedSentence}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-400/25 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-200 transition hover:bg-rose-500/25 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-rose-400/25 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-200 transition hover:bg-rose-500/25 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
           >
             <Trash2 className="h-4 w-4" />
             Clear

@@ -44,26 +44,26 @@ export function TelemetryStrip({
   const isBackendConnecting = backendHealth.status === 'connecting';
 
   return (
-    <div className="studio-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+    <div className="studio-card flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between rounded-2xl px-3.5 py-2.5 sm:px-4">
       {/* Left: Vibrant Mode Toggle + Clean Status Pill */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-3">
         <div
           role="group"
           aria-label="Recognition engine"
-          className="inline-flex items-center gap-1 rounded-xl border border-indigo-300/15 bg-[#0a0f24]/90 p-1 text-xs"
+          className="grid flex-1 sm:flex-none grid-cols-2 sm:inline-flex items-center gap-1 rounded-xl border border-indigo-300/15 bg-[#0a0f24]/90 p-1 text-xs"
         >
           <button
             type="button"
             onClick={() => onRecognitionModeChange('isl-words')}
             aria-pressed={recognitionMode === 'isl-words'}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 font-bold transition cursor-pointer ${
               recognitionMode === 'isl-words'
                 ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm shadow-violet-500/30'
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Brain className="h-3.5 w-3.5" />
-            <span>
+            <Brain className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
               ISL Words {backendHealth.numClasses > 0 ? `(${backendHealth.numClasses})` : ''}
             </span>
           </button>
@@ -71,14 +71,14 @@ export function TelemetryStrip({
             type="button"
             onClick={() => onRecognitionModeChange('quick-signs')}
             aria-pressed={recognitionMode === 'quick-signs'}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 font-bold transition cursor-pointer ${
               recognitionMode === 'quick-signs'
                 ? 'bg-gradient-to-r from-amber-400 to-pink-400 text-slate-950 shadow-sm shadow-amber-500/30'
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Hand className="h-3.5 w-3.5" />
-            <span>Quick Signs (10)</span>
+            <Hand className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Quick Signs</span>
           </button>
         </div>
 
@@ -90,7 +90,7 @@ export function TelemetryStrip({
                 ? 'Connecting to ML server...'
                 : 'ML server offline — Quick Signs active'
           }
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold ${
             isBackendOnline
               ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
               : isBackendConnecting
@@ -109,16 +109,16 @@ export function TelemetryStrip({
           />
           <span>
             {isBackendOnline
-              ? 'AI Connected'
+              ? 'AI Ready'
               : isBackendConnecting
-                ? 'Connecting...'
-                : 'Offline Mode'}
+                ? 'Waking...'
+                : 'Offline'}
           </span>
         </div>
       </div>
 
-      {/* Right: Live Cues (only while camera runs) + Language Selector */}
-      <div className="flex flex-wrap items-center gap-2.5 text-xs">
+      {/* Right: Live Cues (only while camera runs) + Language Selector + SOS */}
+      <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 text-xs">
         {isCameraActive && (
           <>
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1.5 font-mono text-cyan-100">
